@@ -4,7 +4,6 @@ document.getElementById('studentScheduleNavBtn').addEventListener('click', async
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   show('step-student-schedule');
   updateGlobalBackButton();
   const wrap = document.getElementById('studentScheduleWrap');

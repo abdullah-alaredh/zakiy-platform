@@ -70,7 +70,6 @@ document.getElementById('hostCreateBtn').addEventListener('click', async () => {
     });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 402) offerTrialAtPaywall();
       throw new Error(data.error || t('err_create_room_failed'));
     }
 
@@ -129,7 +128,6 @@ socket.on('room_state', data => {
   // ظاهرة "تحت" شاشة الكلاس
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form'); hide('step-force-password-change');
   updateGlobalBackButton();
 

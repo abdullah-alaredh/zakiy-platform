@@ -9,11 +9,3 @@
     padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; font-size: 14px;
   }
   .profile-archive-row .archive-participant.is-host { font-weight: 800; color: var(--teal); }
-
-  /* ---------- الاشتراكات ---------- */
-  .sub-period-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .subscription-plans-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 6px;
-  }
-  .plan-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);

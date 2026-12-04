@@ -58,7 +58,6 @@ uploadBtn.addEventListener('click', async () => {
     });
     const uploadData = await uploadRes.json();
     if (!uploadRes.ok) {
-      if (uploadRes.status === 402) offerTrialAtPaywall();
       throw new Error(uploadData.error || t('err_upload_failed'));
     }
 

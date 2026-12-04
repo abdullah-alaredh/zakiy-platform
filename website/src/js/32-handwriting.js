@@ -54,7 +54,6 @@ handwritingInput.addEventListener('change', async () => {
     });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 402) offerTrialAtPaywall();
       throw new Error(data.error || t('handwriting_failed'));
     }
     document.getElementById('handwritingResult').value = data.text;

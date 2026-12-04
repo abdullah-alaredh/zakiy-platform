@@ -9,10 +9,10 @@
       <div class="admin-period-control" role="group" aria-label="فترة الإحصائيات">
         <button data-admin-period="today" data-i18n="period_today">اليوم</button>
         <button data-admin-period="7d" data-i18n="period_7d">7 أيام</button>
-        <button data-admin-period="30d" class="active" data-i18n="period_30d">30 يوم</button>
+        <button data-admin-period="30d" data-i18n="period_30d">30 يوم</button>
         <button data-admin-period="3m" data-i18n="period_3m">3 شهور</button>
         <button data-admin-period="1y" data-i18n="period_1y">سنة</button>
-        <button data-admin-period="all" data-i18n="period_all">كل الوقت</button>
+        <button data-admin-period="all" class="active" data-i18n="period_all">كل الوقت</button>
       </div>
     </div>
 
@@ -60,44 +60,6 @@
     <details class="admin-management-panel">
       <summary><span>⚙️</span><strong data-i18n="admin_platform_settings_heading">إعدادات المنصة العامة</strong><small data-i18n="admin_expand_hint">اضغط للفتح</small></summary>
       <div class="admin-management-content">
-        <div class="card" style="margin:0 0 18px; padding:20px; box-shadow:none;">
-          <h3 class="sub-heading" style="margin-top:0;" data-i18n="admin_free_access_heading">🎁 المجانية العامة للمنصة</h3>
-          <p class="desc" data-i18n="admin_free_access_desc">عند تفعيلها تُلغى كل الحدود في الموقع وiOS وAndroid، مع بقاء الاشتراك متاحًا من الإعدادات.</p>
-          <div class="actions" style="align-items:end; flex-wrap:wrap;">
-            <label style="display:flex; align-items:center; gap:8px; min-height:46px;"><input type="checkbox" id="platformFreeAccessEnabled" style="width:20px;height:20px;"><span data-i18n="admin_free_access_enabled">تفعيل المجانية</span></label>
-            <label style="display:grid; gap:6px;"><span data-i18n="admin_free_access_start">تبدأ في (اختياري)</span><input type="datetime-local" id="platformFreeAccessStart" class="text-input"></label>
-            <label style="display:grid; gap:6px;"><span data-i18n="admin_free_access_end">تنتهي في (اختياري)</span><input type="datetime-local" id="platformFreeAccessEnd" class="text-input"></label>
-            <button class="primary" id="savePlatformFreeAccessBtn" data-i18n="admin_free_access_save">حفظ الإعداد</button>
-          </div>
-          <div id="platformFreeAccessStatus" class="desc" style="margin-top:12px;"></div><div id="platformFreeAccessError"></div>
-        </div>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>💎</span><div><h3 data-i18n="admin_catalog_heading">إدارة الباقات والأسعار</h3><p data-i18n="admin_catalog_desc">عدّل الأسعار والحدود، أو أضف باقة ويب جديدة.</p></div></div></div>
-          <div id="adminPlansEditor"></div>
-          <details class="admin-create-box"><summary data-i18n="admin_add_plan">➕ إضافة باقة جديدة</summary><div id="adminNewPlanForm" class="admin-plan-form"></div><button class="primary" id="adminCreatePlanBtn" type="button" data-i18n="admin_publish_plan">نشر الباقة</button></details>
-          <div id="adminPlansMsg"></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🎟️</span><div><h3 data-i18n="admin_redemption_heading">أكواد الاشتراك</h3><p data-i18n="admin_redemption_desc">كل كود 10 خانات، يُستخدم مرة واحدة وتنتهي صلاحيته بعد سنة.</p></div></div></div>
-          <div class="admin-code-create"><select id="adminRedemptionPlan"></select><select id="adminRedemptionPeriod"><option value="monthly" data-i18n="period_monthly">شهري</option><option value="annual" data-i18n="period_annual">سنوي</option></select><button class="primary" id="adminGenerateRedemptionBtn" type="button" data-i18n="admin_generate_code">إنشاء الكود</button></div>
-          <div id="adminRedemptionResult" class="credential-reveal hidden"></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_code">الكود</th><th data-i18n="th_plan">الباقة</th><th data-i18n="th_period">المدة</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_expiry">الصلاحية</th></tr></thead><tbody id="adminRedemptionCodesBody"></tbody></table></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🏷️</span><div><h3 data-i18n="admin_discounts_heading">أكواد الخصم</h3><p data-i18n="admin_discounts_desc">حدد النسبة والصلاحية والحد الإجمالي للاستخدام ثم انشر الكود.</p></div></div></div>
-          <div class="admin-code-create admin-discount-create"><input id="adminDiscountCode" class="text-input offer-code-input" maxlength="20" placeholder="اختياري: SAVE20"><input id="adminDiscountPercent" class="text-input" type="number" min="1" max="100" placeholder="النسبة %"><input id="adminDiscountExpiry" class="text-input" type="datetime-local"><input id="adminDiscountLimit" class="text-input" type="number" min="1" placeholder="حد الاستخدام"><button class="primary" id="adminCreateDiscountBtn" type="button" data-i18n="admin_publish_discount">نشر الكود</button></div>
-          <div id="adminDiscountMsg"></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_code">الكود</th><th data-i18n="th_discount">الخصم</th><th data-i18n="th_usage">الاستخدام</th><th data-i18n="th_expiry">الصلاحية</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_actions">إجراء</th></tr></thead><tbody id="adminDiscountCodesBody"></tbody></table></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🧾</span><div><h3 data-i18n="admin_code_usage_heading">سجل استخدام الأكواد</h3><p data-i18n="admin_code_usage_desc">يعرض صاحب العملية والمبلغ الفعلي بعد الخصم، أو مجاني عند استخدام كود اشتراك.</p></div></div></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_user">المستخدم</th><th data-i18n="th_operation">النوع</th><th data-i18n="th_code">الكود</th><th data-i18n="th_plan">الباقة</th><th data-i18n="th_period">المدة</th><th data-i18n="th_amount">المبلغ</th><th data-i18n="th_date">التاريخ</th></tr></thead><tbody id="adminCodeUsagesBody"></tbody></table></div>
-        </section>
-
         <h3 class="sub-heading" data-i18n="admin_add_school_heading">➕ إضافة مدرسة جديدة</h3>
         <div class="actions" style="flex-wrap:wrap;"><input type="text" id="newSchoolName" class="text-input" placeholder="اسم المدرسة" data-i18n-ph="ph_school_name"><input type="email" id="newSchoolAdminEmail" class="text-input" placeholder="إيميل مدير المدرسة" data-i18n-ph="ph_school_admin_email"><input type="number" id="newSchoolMaxAccounts" class="text-input" placeholder="الحد الأقصى للحسابات" data-i18n-ph="ph_max_accounts" min="0" style="max-width:160px;"><button class="primary" id="createSchoolBtn" data-i18n="btn_create_school">إنشاء المدرسة</button></div>
         <div id="createSchoolError"></div><div id="createSchoolResult" class="credential-reveal hidden"></div>

@@ -54,7 +54,6 @@ async function apiCall(method, path, body) {
   const res = await fetch(`${API_BASE}${path}`, opts);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 402 && typeof offerTrialAtPaywall === 'function') offerTrialAtPaywall();
     throw new Error(data.error || t('err_unexpected'));
   }
   return data;
@@ -70,7 +69,6 @@ const INSTITUTIONAL_DASHBOARD_SCREENS = {
 function routeByRole(role) {
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form'); hide('step-force-password-change');
   show('sidebar');
   const wrapEl = document.querySelector('.wrap');

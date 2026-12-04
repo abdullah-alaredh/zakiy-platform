@@ -34,10 +34,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<!-- نموذج دفع ميسر المدمج (بطاقة/مدى/Apple Pay) - بيانات البطاقة تروح لميسر
-     مباشرة من المتصفح، ما تلمس سيرفرنا إطلاقًا -->
-<link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.15.0/moyasar.css">
-<script src="https://cdn.moyasar.com/mpf/1.15.0/moyasar.js"></script>
 <style>
   :root {
     --paper: #FAF9F5;
@@ -573,45 +569,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-
-  /* ---------- نافذة الدفع (ميسر) ---------- */
-  .payment-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 24, 31, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 50;
-    padding: 16px;
-  }
-  .payment-modal-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 26px;
-    width: 100%;
-    max-width: 420px;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .payment-modal-box h3 {
-    font-family: 'Almarai', sans-serif;
-    font-size: 18px;
-    margin-bottom: 16px;
-  }
-  .payment-modal-close {
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--ink);
-    border-radius: 999px;
-    width: 32px; height: 32px;
-    font-size: 15px;
-    cursor: pointer;
-    float: left;
-  }
-  #paymentModalMsg { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
-
   /* ---------- التوب 3 ---------- */
   .podium {
     display: flex;
@@ -960,26 +917,6 @@
     padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; font-size: 14px;
   }
   .profile-archive-row .archive-participant.is-host { font-weight: 800; color: var(--teal); }
-
-  /* ---------- الاشتراكات ---------- */
-  .sub-period-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .subscription-plans-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 6px;
-  }
-  .plan-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 16px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .plan-card.current-plan { border-color: var(--teal); border-width: 2px; }
-  .plan-card .plan-name { font-weight: 800; font-size: 16px; }
-  .plan-card .plan-price { font-weight: 800; font-size: 20px; color: var(--teal); }
-  .plan-card .plan-price small { font-weight: 600; font-size: 12px; color: var(--ink-soft); }
-  .plan-card .plan-features { font-size: 13px; color: var(--ink-soft); line-height: 1.8; flex-grow: 1; }
-  .plan-card .plan-current-badge {
-    text-align: center; padding: 8px; border-radius: 8px; background: var(--paper-dim);
-    color: var(--teal); font-weight: 700; font-size: 13px;
-  }
-
   /* ---------- دفتر الملاحظات ---------- */
   .notes-folders-row {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
@@ -1750,68 +1687,6 @@
     background: var(--surface); border-radius: var(--radius); padding: 24px; width: min(520px, 90vw);
     max-height: 80vh; overflow-y: auto; position: relative; line-height: 1.9; font-size: 14px;
   }
-/* ---------- التجديد التلقائي والتجربة المجانية ---------- */
-.subscription-billing-panel,
-.subscription-trial-offer {
-  margin: 12px 0;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper-dim);
-  line-height: 1.7;
-}
-.subscription-trial-offer {
-  border-color: var(--teal);
-  background: color-mix(in srgb, var(--teal) 9%, var(--surface));
-}
-.subscription-billing-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.plan-trial-btn { width: 100%; margin-top: 7px; }
-.payment-recurring-disclosure,
-.trial-disclosure {
-  padding: 11px 12px;
-  border-radius: 10px;
-  background: var(--paper-dim);
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 14px;
-}
-.trial-modal-box label { display: block; margin: 10px 0; font-size: 13px; font-weight: 700; }
-.trial-modal-box input:not([type="checkbox"]) {
-  width: 100%; margin-top: 6px; padding: 11px; border: 1px solid var(--line);
-  border-radius: 9px; background: var(--surface); color: var(--ink); font-family: inherit;
-}
-.trial-card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.trial-consent { display: flex !important; align-items: flex-start; gap: 8px; font-weight: 500 !important; }
-.trial-consent input { margin-top: 5px; flex: 0 0 auto; }
-#trialStartBtn { width: 100%; margin-top: 8px; }
-#trialModalMsg { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
-.trial-nudge {
-  position: fixed; left: 18px; bottom: 20px; z-index: 70; width: min(330px, calc(100vw - 36px));
-  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 5px 12px; padding: 16px;
-  background: color-mix(in srgb, var(--surface) 96%, var(--teal)); color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--teal) 70%, var(--line)); border-radius: 16px;
-  box-shadow: 0 16px 44px rgba(15, 39, 71, .2); backdrop-filter: blur(12px);
-}
-.with-sidebar .trial-nudge { left: calc(var(--sidebar-width) + 18px); }
-.trial-nudge-icon {
-  grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px;
-  border-radius: 12px; background: color-mix(in srgb, var(--teal) 14%, var(--surface)); font-size: 22px;
-}
-.trial-nudge-copy { min-width: 0; display: grid; gap: 3px; padding-inline-end: 20px; }
-.trial-nudge-copy strong { font-size: 14px; line-height: 1.5; }
-.trial-nudge-copy span { color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
-.trial-nudge #trialNudgeOpenBtn { grid-column: 1 / -1; width: 100%; margin-top: 7px; }
-.trial-nudge-close {
-  position: absolute; inset-inline-end: 8px; top: 8px; width: 28px; height: 28px; padding: 0;
-  border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer;
-}
-.trial-nudge-close:hover { background: var(--paper-dim); color: var(--ink); }
-@media (max-width: 560px) {
-  .trial-card-row { grid-template-columns: 1fr 1fr; }
-  .trial-nudge { left: 10px; right: 10px; bottom: 12px; width: auto; max-width: none; }
-  .with-sidebar .trial-nudge { left: calc(var(--sidebar-width) + 10px); }
-}
   /* ---------- بيانات السجل التجاري والتوثيق الرسمي ---------- */
   .platform-footer {
     display: flex;
@@ -2399,14 +2274,6 @@
     bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px) !important;
     width: min(220px, calc(100vw - 24px)) !important;
   }
-  .trial-nudge,
-  .with-sidebar .trial-nudge {
-    right: 12px !important;
-    left: 12px !important;
-    bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px) !important;
-    width: auto !important;
-    max-width: none !important;
-  }
   .platform-footer { gap: 10px; padding-bottom: 4px; }
   .platform-social-links { gap: 7px; }
   .platform-social-links a { padding: 7px 10px; font-size: 12px; }
@@ -2429,14 +2296,12 @@
   }
 
   /* المودالات تظهر كورقة سفلية مريحة على الجوال */
-  .payment-modal-overlay,
   .login-required-modal,
   .handwriting-overlay,
   .qr-modal {
     align-items: flex-end !important;
     padding: 0 !important;
   }
-  .payment-modal-box,
   .login-required-box,
   .handwriting-modal,
   .qr-modal-box {
@@ -2448,10 +2313,8 @@
     border-radius: 24px 24px 0 0 !important;
     overflow-y: auto;
   }
-  .trial-card-row { grid-template-columns: 1fr !important; }
 
   /* تخطيطات المحتوى الثقيلة */
-  .subscription-grid,
   .plans-grid,
   .stats-grid,
   .profile-stats,
@@ -2504,112 +2367,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .mobile-nav-backdrop { transition: none !important; }
-}
-/* عرض اليوم الوطني السعودي — بطاقة موسمية مميزة داخل باقات الموقع */
-.subscription-plans-grid .national-day-plan {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid rgba(218, 190, 116, .65);
-  background:
-    linear-gradient(120deg, rgba(0, 44, 27, .38), rgba(4, 90, 53, .2)),
-    url('/assets/national-day-pattern.png') center / cover;
-  box-shadow: 0 18px 45px rgba(0, 76, 46, .23), inset 0 1px rgba(255, 255, 255, .14);
-  color: #fff;
-  text-align: start;
-}
-.subscription-plans-grid .national-day-plan::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -40% auto auto -8%;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(236, 211, 142, .2), transparent 67%);
-  pointer-events: none;
-}
-.subscription-plans-grid .national-day-plan::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 5px solid rgba(255,255,255,.055);
-  border-radius: inherit;
-  pointer-events: none;
-}
-.national-day-plan .national-day-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 104px;
-  padding: 10px;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 14px;
-  background: rgba(0, 35, 27, .34);
-  box-shadow: inset 0 1px rgba(255,255,255,.09);
-  backdrop-filter: blur(2px);
-}
-.national-day-logo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2169 / 725;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 24, 18, .28);
-}
-.national-day-plan .plan-name {
-  color: #f6e8bf;
-  font-size: 16px;
-}
-.national-day-plan .plan-price {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  color: #fff;
-  font-family: 'Almarai', sans-serif;
-  font-size: 28px;
-  line-height: 1.15;
-  text-shadow: 0 4px 18px rgba(0,0,0,.2);
-}
-.national-day-plan .plan-price small { color: #e9d69e; font-size: 13px; }
-.national-day-value {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.national-day-value span,
-.national-day-value b {
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  line-height: 1.4;
-}
-.national-day-value span { border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.09); color: #fff; }
-.national-day-value b { background: #ead08a; color: #064d2f; }
-.national-day-plan > .primary,
-.national-day-plan > .plan-current-badge {
-  margin-top: auto;
-  min-height: 49px;
-  border: 1px solid #efd58c !important;
-  border-radius: 13px !important;
-  background: linear-gradient(135deg, #f2dc9f, #d6b65f) !important;
-  color: #064d2f !important;
-  font-size: 15px;
-  font-weight: 800;
-  box-shadow: 0 10px 25px rgba(0,0,0,.16);
-}
-.national-day-plan > .primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
-.national-day-plan.current-plan { border-color: #efd58c; border-width: 2px; }
-
-@media (max-width: 760px) {
-  .subscription-plans-grid .national-day-plan {
-    border-radius: 22px;
-  }
-  .national-day-plan .national-day-heading { min-height: 112px; }
-  .national-day-plan .plan-price { font-size: 30px; }
 }
 /* محادثة صوتية مع ذكيّ — للمساعد المستقل والمذاكرة الفردية */
 .ai-chat-title { flex: 1; min-width: 0; }
@@ -2779,19 +2536,6 @@
 @media (max-width:900px) { .quran-workspace{grid-template-columns:1fr}.quran-reader-panel{border-inline-end:0;border-bottom:1px solid var(--line)}.quran-coach-messages{min-height:240px;max-height:380px}.quran-mushaf{min-height:650px} }
 @media (max-width:650px) { .quran-hero{padding:22px 18px}.quran-hero-mark{width:58px;height:58px;flex-basis:58px;font-size:34px;border-radius:18px}.quran-controls{grid-template-columns:1fr;padding:14px}.quran-selection-bar,.quran-practice-head{align-items:stretch;flex-direction:column}.quran-selection-bar{padding:12px 14px}.quran-selection-actions{display:grid;grid-template-columns:1fr 1fr}.quran-reader-panel,.quran-coach-panel{padding:13px}.quran-practice{margin:12px 14px 0}.quran-mushaf{min-height:560px;padding:22px 18px 18px}.quran-page-text{font-size:24px;line-height:2.25}.quran-surah-banner{font-size:21px}.quran-verse-number{min-width:27px;height:27px;font-size:12px} }
 @media (prefers-reduced-motion:reduce) { .quran-record-btn.recording{animation:none} }
-/* أكواد الاشتراك والخصم + إدارة كتالوج الباقات */
-.subscription-code-panel,.subscription-discount-panel{display:grid;gap:10px;margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--paper-dim)}
-.subscription-code-panel strong,.subscription-discount-panel strong{display:block;color:var(--ink);font-size:14px}.subscription-code-panel small,.subscription-discount-panel small{display:block;margin-top:3px;color:var(--ink-soft);font-size:11px}
-.subscription-code-row{display:flex;gap:8px;align-items:center}.subscription-code-row .text-input{margin:0;min-width:0;flex:1}.offer-code-input{text-transform:uppercase;letter-spacing:.12em;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;font-weight:800}
-.subscription-discount-applied{color:var(--teal);font-size:12px;font-weight:800}.plan-old-price{margin-inline-start:6px;color:var(--ink-soft);font-size:12px;text-decoration:line-through}.plan-discount-badge{display:inline-flex;margin-top:7px;padding:4px 9px;border-radius:999px;background:var(--teal-dim);color:var(--teal);font-size:11px;font-weight:800}
-.admin-commerce-section{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
-.admin-commerce-section>.admin-section-heading{margin-top:0}.admin-create-box{margin:12px 0;padding:13px;border:1px dashed var(--line);border-radius:14px}.admin-create-box summary{cursor:pointer;color:var(--teal);font-weight:800}
-.admin-plan-editor{margin-bottom:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper-dim)}.admin-plan-editor header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.admin-plan-editor header code{color:var(--ink-soft)}
-.admin-plan-form{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:9px;margin:12px 0}.admin-plan-form label{display:grid;gap:4px;color:var(--ink-soft);font-size:10px;font-weight:700}.admin-plan-form input{min-width:0;margin:0}.admin-plan-checks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.admin-plan-checks label{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:11px}
-.admin-code-create{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.admin-code-create select,.admin-code-create input{min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit}.admin-discount-create input{flex:1;min-width:135px;margin:0}.admin-code-value{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-code-value code{font-size:20px;letter-spacing:.13em}.admin-code-state{font-size:11px;font-weight:800}.admin-code-state.available{color:var(--teal)}.admin-code-state.used,.admin-code-state.expired{color:var(--danger)}
-.admin-code-payment{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}.admin-code-payment.free{background:var(--teal-dim);color:var(--teal)}.admin-code-payment.paid{background:var(--highlighter-soft);color:var(--ink)}
-@media(max-width:760px){.subscription-code-row{align-items:stretch;flex-direction:column}.admin-plan-form{grid-template-columns:1fr 1fr}.admin-code-value{align-items:flex-start;flex-direction:column}.admin-commerce-section{padding:13px}}
-@media(max-width:480px){.admin-plan-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="with-sidebar">
@@ -3011,10 +2755,10 @@
       <div class="admin-period-control" role="group" aria-label="فترة الإحصائيات">
         <button data-admin-period="today" data-i18n="period_today">اليوم</button>
         <button data-admin-period="7d" data-i18n="period_7d">7 أيام</button>
-        <button data-admin-period="30d" class="active" data-i18n="period_30d">30 يوم</button>
+        <button data-admin-period="30d" data-i18n="period_30d">30 يوم</button>
         <button data-admin-period="3m" data-i18n="period_3m">3 شهور</button>
         <button data-admin-period="1y" data-i18n="period_1y">سنة</button>
-        <button data-admin-period="all" data-i18n="period_all">كل الوقت</button>
+        <button data-admin-period="all" class="active" data-i18n="period_all">كل الوقت</button>
       </div>
     </div>
 
@@ -3062,44 +2806,6 @@
     <details class="admin-management-panel">
       <summary><span>⚙️</span><strong data-i18n="admin_platform_settings_heading">إعدادات المنصة العامة</strong><small data-i18n="admin_expand_hint">اضغط للفتح</small></summary>
       <div class="admin-management-content">
-        <div class="card" style="margin:0 0 18px; padding:20px; box-shadow:none;">
-          <h3 class="sub-heading" style="margin-top:0;" data-i18n="admin_free_access_heading">🎁 المجانية العامة للمنصة</h3>
-          <p class="desc" data-i18n="admin_free_access_desc">عند تفعيلها تُلغى كل الحدود في الموقع وiOS وAndroid، مع بقاء الاشتراك متاحًا من الإعدادات.</p>
-          <div class="actions" style="align-items:end; flex-wrap:wrap;">
-            <label style="display:flex; align-items:center; gap:8px; min-height:46px;"><input type="checkbox" id="platformFreeAccessEnabled" style="width:20px;height:20px;"><span data-i18n="admin_free_access_enabled">تفعيل المجانية</span></label>
-            <label style="display:grid; gap:6px;"><span data-i18n="admin_free_access_start">تبدأ في (اختياري)</span><input type="datetime-local" id="platformFreeAccessStart" class="text-input"></label>
-            <label style="display:grid; gap:6px;"><span data-i18n="admin_free_access_end">تنتهي في (اختياري)</span><input type="datetime-local" id="platformFreeAccessEnd" class="text-input"></label>
-            <button class="primary" id="savePlatformFreeAccessBtn" data-i18n="admin_free_access_save">حفظ الإعداد</button>
-          </div>
-          <div id="platformFreeAccessStatus" class="desc" style="margin-top:12px;"></div><div id="platformFreeAccessError"></div>
-        </div>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>💎</span><div><h3 data-i18n="admin_catalog_heading">إدارة الباقات والأسعار</h3><p data-i18n="admin_catalog_desc">عدّل الأسعار والحدود، أو أضف باقة ويب جديدة.</p></div></div></div>
-          <div id="adminPlansEditor"></div>
-          <details class="admin-create-box"><summary data-i18n="admin_add_plan">➕ إضافة باقة جديدة</summary><div id="adminNewPlanForm" class="admin-plan-form"></div><button class="primary" id="adminCreatePlanBtn" type="button" data-i18n="admin_publish_plan">نشر الباقة</button></details>
-          <div id="adminPlansMsg"></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🎟️</span><div><h3 data-i18n="admin_redemption_heading">أكواد الاشتراك</h3><p data-i18n="admin_redemption_desc">كل كود 10 خانات، يُستخدم مرة واحدة وتنتهي صلاحيته بعد سنة.</p></div></div></div>
-          <div class="admin-code-create"><select id="adminRedemptionPlan"></select><select id="adminRedemptionPeriod"><option value="monthly" data-i18n="period_monthly">شهري</option><option value="annual" data-i18n="period_annual">سنوي</option></select><button class="primary" id="adminGenerateRedemptionBtn" type="button" data-i18n="admin_generate_code">إنشاء الكود</button></div>
-          <div id="adminRedemptionResult" class="credential-reveal hidden"></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_code">الكود</th><th data-i18n="th_plan">الباقة</th><th data-i18n="th_period">المدة</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_expiry">الصلاحية</th></tr></thead><tbody id="adminRedemptionCodesBody"></tbody></table></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🏷️</span><div><h3 data-i18n="admin_discounts_heading">أكواد الخصم</h3><p data-i18n="admin_discounts_desc">حدد النسبة والصلاحية والحد الإجمالي للاستخدام ثم انشر الكود.</p></div></div></div>
-          <div class="admin-code-create admin-discount-create"><input id="adminDiscountCode" class="text-input offer-code-input" maxlength="20" placeholder="اختياري: SAVE20"><input id="adminDiscountPercent" class="text-input" type="number" min="1" max="100" placeholder="النسبة %"><input id="adminDiscountExpiry" class="text-input" type="datetime-local"><input id="adminDiscountLimit" class="text-input" type="number" min="1" placeholder="حد الاستخدام"><button class="primary" id="adminCreateDiscountBtn" type="button" data-i18n="admin_publish_discount">نشر الكود</button></div>
-          <div id="adminDiscountMsg"></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_code">الكود</th><th data-i18n="th_discount">الخصم</th><th data-i18n="th_usage">الاستخدام</th><th data-i18n="th_expiry">الصلاحية</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_actions">إجراء</th></tr></thead><tbody id="adminDiscountCodesBody"></tbody></table></div>
-        </section>
-
-        <section class="admin-commerce-section">
-          <div class="admin-section-heading"><div><span>🧾</span><div><h3 data-i18n="admin_code_usage_heading">سجل استخدام الأكواد</h3><p data-i18n="admin_code_usage_desc">يعرض صاحب العملية والمبلغ الفعلي بعد الخصم، أو مجاني عند استخدام كود اشتراك.</p></div></div></div>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th data-i18n="th_user">المستخدم</th><th data-i18n="th_operation">النوع</th><th data-i18n="th_code">الكود</th><th data-i18n="th_plan">الباقة</th><th data-i18n="th_period">المدة</th><th data-i18n="th_amount">المبلغ</th><th data-i18n="th_date">التاريخ</th></tr></thead><tbody id="adminCodeUsagesBody"></tbody></table></div>
-        </section>
-
         <h3 class="sub-heading" data-i18n="admin_add_school_heading">➕ إضافة مدرسة جديدة</h3>
         <div class="actions" style="flex-wrap:wrap;"><input type="text" id="newSchoolName" class="text-input" placeholder="اسم المدرسة" data-i18n-ph="ph_school_name"><input type="email" id="newSchoolAdminEmail" class="text-input" placeholder="إيميل مدير المدرسة" data-i18n-ph="ph_school_admin_email"><input type="number" id="newSchoolMaxAccounts" class="text-input" placeholder="الحد الأقصى للحسابات" data-i18n-ph="ph_max_accounts" min="0" style="max-width:160px;"><button class="primary" id="createSchoolBtn" data-i18n="btn_create_school">إنشاء المدرسة</button></div>
         <div id="createSchoolError"></div><div id="createSchoolResult" class="credential-reveal hidden"></div>
@@ -4688,76 +4394,8 @@
         <button class="ghost" id="settingsViewProfileBtn" data-i18n="btn_view_my_profile">👁️ شاهد بروفايلك</button>
       </div>
       <div id="settingsProfileMsg"></div>
-
-      <!-- حسابات مؤسسية (role موجود - طالب/معلم/إدارة مدرسة) وصولها محكوم
-           بعضوية مدرستها، ما تشترك شخصيًا - هذا القسم يُخفى لها بالكامل عبر JS -->
-      <div id="settingsSubscriptionSection">
-        <h3 class="sub-heading" style="margin-top:22px;" data-i18n="settings_subscription_heading">👑 الاشتراك</h3>
-        <div class="subscription-code-panel">
-          <div><strong data-i18n="redeem_heading">🎟️ استرداد كود اشتراك</strong><small data-i18n="redeem_desc">أدخل الكود المكوّن من 10 حروف وأرقام لتفعيل الباقة المرتبطة به.</small></div>
-          <div class="subscription-code-row"><input id="subscriptionRedeemCode" class="text-input offer-code-input" maxlength="10" autocomplete="off" placeholder="XXXXXXXXXX"><button class="primary" id="subscriptionRedeemBtn" type="button" data-i18n="redeem_btn">استرداد</button></div>
-          <div id="subscriptionRedeemMsg"></div>
-        </div>
-        <p class="desc" id="subscriptionCurrentPlan"></p>
-        <p class="desc hidden" id="subscriptionDaysRemaining" style="color: var(--teal);"></p>
-        <div id="subscriptionBillingPanel" class="subscription-billing-panel hidden"></div>
-        <div id="subscriptionTrialOffer" class="subscription-trial-offer hidden"></div>
-        <div class="subscription-discount-panel">
-          <div><strong data-i18n="discount_heading">🏷️ عندك كود خصم؟</strong><small data-i18n="discount_desc">طبّقه قبل اختيار الباقة، ويُحسب السعر النهائي من السيرفر.</small></div>
-          <div class="subscription-code-row"><input id="subscriptionDiscountCode" class="text-input offer-code-input" maxlength="20" autocomplete="off" placeholder="DISCOUNT"><button class="ghost" id="subscriptionDiscountApplyBtn" type="button" data-i18n="discount_apply">تطبيق</button><button class="ghost hidden" id="subscriptionDiscountClearBtn" type="button" data-i18n="discount_clear">إزالة</button></div>
-          <div id="subscriptionDiscountMsg"></div>
-        </div>
-        <div class="actions" style="margin-bottom:10px;">
-          <button class="ghost sub-period-btn active" data-period="monthly" data-i18n="period_monthly">شهري</button>
-          <button class="ghost sub-period-btn" data-period="annual" data-i18n="period_annual">سنوي</button>
-        </div>
-        <div id="subscriptionPlansGrid" class="subscription-plans-grid"></div>
-        <div id="subscriptionMsg"></div>
-      </div>
     </div>
   </section>
-
-  <!-- نافذة دفع ميسر - تظهر فوق أي شاشة وقت الاشتراك، نموذج البطاقة/Apple Pay
-       يُبنى داخلها مباشرة عبر Moyasar.js -->
-  <div class="payment-modal-overlay hidden" id="paymentModalOverlay">
-    <div class="payment-modal-box">
-      <button class="payment-modal-close" id="paymentModalCloseBtn">✕</button>
-      <h3 data-i18n="payment_modal_heading">إتمام الدفع</h3>
-      <p class="payment-recurring-disclosure" id="paymentRecurringDisclosure"></p>
-      <div class="mysr-form" id="moyasarFormContainer"></div>
-      <div id="paymentModalMsg"></div>
-    </div>
-  </div>
-
-  <div class="payment-modal-overlay hidden" id="trialModalOverlay">
-    <div class="payment-modal-box trial-modal-box">
-      <button class="payment-modal-close" id="trialModalCloseBtn">✕</button>
-      <h3 id="trialModalTitle">تجربة مجانية لمدة 3 أيام</h3>
-      <div id="trialDisclosure" class="trial-disclosure"></div>
-      <form id="trialCardForm" autocomplete="on">
-        <label>الاسم على البطاقة<input id="trialCardName" autocomplete="cc-name" required></label>
-        <label>رقم البطاقة<input id="trialCardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" required></label>
-        <div class="trial-card-row">
-          <label>الشهر<input id="trialCardMonth" inputmode="numeric" autocomplete="cc-exp-month" maxlength="2" required></label>
-          <label>السنة<input id="trialCardYear" inputmode="numeric" autocomplete="cc-exp-year" maxlength="4" required></label>
-          <label>رمز CVC<input id="trialCardCvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required></label>
-        </div>
-        <label class="trial-consent"><input type="checkbox" id="trialConsent" required> <span id="trialConsentText">أفهم أن التجربة 3 أيام، وبعدها يُخصم سعر الباقة المختارة ويبدأ التجديد التلقائي ما لم ألغِ قبل انتهائها.</span></label>
-        <button type="submit" class="primary" id="trialStartBtn">إضافة البطاقة وبدء التجربة</button>
-      </form>
-      <div id="trialModalMsg"></div>
-    </div>
-  </div>
-
-  <div id="trialNudge" class="trial-nudge hidden">
-    <button type="button" class="trial-nudge-close" id="trialNudgeCloseBtn" aria-label="إغلاق">✕</button>
-    <span class="trial-nudge-icon" aria-hidden="true">🎁</span>
-    <span class="trial-nudge-copy">
-      <strong data-i18n="trial_offer_title">تجربة مجانية لمدة 3 أيام متاحة لك</strong>
-      <span data-i18n="trial_nudge_desc">اختر باقتك وجرّبها قبل أول خصم.</span>
-    </span>
-    <button type="button" class="primary" id="trialNudgeOpenBtn" data-i18n="trial_nudge_action">عرض الباقات</button>
-  </div>
 
   <!-- صفحة البروفايل - بروفايلك أو بروفايل شخص ثاني (عبر بحث/QR)، حسب إعدادات الخصوصية -->
   <section class="card hidden" id="step-profile">
@@ -6069,58 +5707,8 @@ const I18N = {
     settings_profile_heading: '👤 البروفايل',
     ph_bio: 'اكتب نبذة قصيرة عنك...',
     ph_school: 'اسم مدرستك/جامعتك',
-    settings_subscription_heading: '👑 الاشتراك',
-    redeem_heading: '🎟️ استرداد كود اشتراك', redeem_desc: 'أدخل الكود المكوّن من 10 حروف وأرقام لتفعيل الباقة المرتبطة به.', redeem_btn: 'استرداد', redeem_invalid: 'الكود لازم يكون 10 حروف وأرقام.', redeem_confirm: 'سيتم تفعيل الباقة والمدة المرتبطة بهذا الكود. هل تريد المتابعة؟', redeem_success: 'تم تفعيل الاشتراك حتى {date}.',
-    discount_heading: '🏷️ عندك كود خصم؟', discount_desc: 'طبّقه قبل اختيار الباقة، ويُحسب السعر النهائي من السيرفر.', discount_apply: 'تطبيق', discount_clear: 'إزالة', discount_invalid: 'اكتب كود خصم صحيحًا من حروف وأرقام.', discount_applied: 'تم تطبيق خصم {percent}٪ على عملية الدفع القادمة.', discount_free_activated: '✅ تم تفعيل الاشتراك كاملًا بواسطة كود الخصم.', discount_checkout_disclosure: 'طُبّق خصم {percent}٪ على الدفعة الأولى؛ التجديد التالي بالسعر الأساسي {base} ريال ما لم توقفه.',
-    admin_catalog_heading: 'إدارة الباقات والأسعار', admin_catalog_desc: 'عدّل الأسعار والحدود، أو أضف باقة ويب جديدة.', admin_add_plan: '➕ إضافة باقة جديدة', admin_publish_plan: 'نشر الباقة',
-    admin_redemption_heading: 'أكواد الاشتراك', admin_redemption_desc: 'كل كود 10 خانات، يُستخدم مرة واحدة وتنتهي صلاحيته بعد سنة.', admin_generate_code: 'إنشاء الكود',
-    admin_discounts_heading: 'أكواد الخصم', admin_discounts_desc: 'حدد النسبة والصلاحية والحد الإجمالي للاستخدام ثم انشر الكود.', admin_publish_discount: 'نشر الكود', th_code: 'الكود', th_expiry: 'الصلاحية', th_discount: 'الخصم', th_usage: 'الاستخدام',
-    admin_code_usage_heading: 'سجل استخدام الأكواد', admin_code_usage_desc: 'يعرض صاحب العملية والمبلغ الفعلي بعد الخصم، أو مجاني عند استخدام كود اشتراك.', code_usage_redemption: 'كود اشتراك', code_usage_discount: 'كود خصم {percent}٪', code_amount_free: 'مجاني', admin_no_code_usages: 'لم يُستخدم أي كود حتى الآن.',
     period_monthly: 'شهري', period_annual: 'سنوي',
     plan_free: 'المجاني', plan_plus: 'بلس', plan_pro: 'برو', plan_ultimate: 'ألتميت', plan_national_day: 'عرض اليوم الوطني',
-    national_day_occasion: 'اليوم الوطني السعودي',
-    national_day_slogan: 'عزّنا بطبعنا',
-    national_day_annual_badge: 'سنة كاملة بسعر استثنائي',
-    national_day_full_year: 'سنة كاملة',
-    national_day_ultimate_features: 'جميع مميزات الألتميت',
-    national_day_saving: 'وفّر ٢٠٣٫٩٩ ريال',
-    national_day_subscribe: 'احصل على العرض 🇸🇦',
-    current_plan_label: 'باقتك الحالية: {plan}',
-    days_remaining_label: '⏳ باقي {n} يوم على انتهاء اشتراكك',
-    current_plan_badge: '✅ باقتك الحالية',
-    sar_label: 'ريال', free_label: 'مجانًا',
-    feat_library_limited: '📚 الحد الأقصى للكتب في المكتبة: {n}',
-    feat_library_unlimited: '📚 كتب غير محدودة في المكتبة',
-    feat_solo_limited: '🎯 الجلسات الفردية يوميًا: {n}',
-    feat_solo_unlimited: '🎯 جلسات فردية غير محدودة يوميًا',
-    feat_group_limited: '👥 الجلسات الجماعية يوميًا: {n}',
-    feat_group_unlimited: '👥 جلسات جماعية غير محدودة يوميًا',
-    feat_lesson_none: '🖍️ لا تشمل دروسًا مباشرة',
-    feat_lesson_limited: '🖍️ الدروس المباشرة يوميًا: {n}',
-    feat_lesson_unlimited: '🖍️ دروس مباشرة غير محدودة يوميًا',
-    feat_ai_assistant_limited: '🤖 رسائل المساعد الذكي يوميًا: {n}',
-    feat_ai_assistant_unlimited: '🤖 رسائل المساعد الذكي بلا حدود',
-    feat_archive_limited: '📂 الجلسات المحفوظة في الأرشيف: {n}',
-    feat_archive_unlimited: '📂 حفظ جميع الجلسات في الأرشيف',
-    feat_performance_limited: '📊 نتائج الاختبارات المحفوظة في الأداء: {n}',
-    feat_performance_unlimited: '📊 سجل أداء كامل لجميع الاختبارات',
-    btn_subscribe: 'اشترك',
-    btn_start_trial: 'جرّب 3 أيام مجانًا',
-    auto_renew_on: 'التجديد التلقائي مفعّل',
-    auto_renew_off: 'التجديد التلقائي متوقف',
-    btn_cancel_auto_renew: 'إلغاء التجديد التلقائي',
-    btn_resume_auto_renew: 'إعادة تفعيل التجديد',
-    trial_badge: 'أنت في التجربة المجانية',
-    trial_offer_title: '🎁 تجربة مجانية لمدة 3 أيام متاحة لك',
-    trial_nudge_desc: 'اختر باقتك وجرّبها قبل أول خصم.',
-    trial_nudge_action: 'عرض الباقات',
-    payment_modal_heading: 'إتمام الدفع',
-    payment_recurring_disclosure: 'سيُخصم {amount} ريال الآن، ثم يتجدد الاشتراك تلقائيًا بنفس السعر كل {period}. تقدر توقف التجديد بأي وقت مع بقاء اشتراكك حتى نهاية المدة.',
-    payment_not_ready_msg: 'الدفع غير متاح حاليًا، حاول لاحقًا',
-    payment_processing_msg: '⏳ جاري تفعيل اشتراكك...',
-    payment_success_msg: '✅ تم الدفع بنجاح! اشتراكك مفعّل الآن',
-    payment_delayed_msg: 'الدفع قيد المراجعة - بيتفعّل اشتراكك خلال دقائق',
-    payment_active_subscription_msg: 'اشتراكك فعال بالفعل، ولا يمكن فتح دفع جديد حتى ينتهي.',
     settings_private_profile: '🔒 بروفايل خاص بالكامل',
     settings_private_profile_desc: 'لو فعّلته، محد يقدر يشوف بروفايلك غير اسمك',
     settings_show_performance: '📊 إظهار الأداء بالبروفايل',
@@ -7228,58 +6816,8 @@ const I18N = {
     settings_profile_heading: '👤 Profile',
     ph_bio: 'Write a short bio about yourself...',
     ph_school: 'Your school/university name',
-    settings_subscription_heading: '👑 Subscription',
-    redeem_heading: '🎟️ Redeem subscription code', redeem_desc: 'Enter the 10-character code to activate its assigned plan.', redeem_btn: 'Redeem', redeem_invalid: 'The code must contain exactly 10 letters and numbers.', redeem_confirm: 'This will activate the plan and term assigned to this code. Continue?', redeem_success: 'Subscription activated until {date}.',
-    discount_heading: '🏷️ Have a discount code?', discount_desc: 'Apply it before selecting a plan. The final price is calculated securely by the server.', discount_apply: 'Apply', discount_clear: 'Remove', discount_invalid: 'Enter a valid letters-and-numbers discount code.', discount_applied: '{percent}% discount applied to your next checkout.', discount_free_activated: '✅ Subscription activated in full with the discount code.', discount_checkout_disclosure: '{percent}% applies to the first payment; the next renewal is at the base price of {base} SAR unless you stop renewal.',
-    admin_catalog_heading: 'Plans and pricing', admin_catalog_desc: 'Edit prices and limits, or add a new web plan.', admin_add_plan: '➕ Add plan', admin_publish_plan: 'Publish plan',
-    admin_redemption_heading: 'Subscription codes', admin_redemption_desc: 'Each 10-character code is single-use and expires after one year.', admin_generate_code: 'Generate code',
-    admin_discounts_heading: 'Discount codes', admin_discounts_desc: 'Set the percentage, expiry, and total usage limit, then publish.', admin_publish_discount: 'Publish code', th_code: 'Code', th_expiry: 'Expiry', th_discount: 'Discount', th_usage: 'Usage',
-    admin_code_usage_heading: 'Code usage log', admin_code_usage_desc: 'Shows the user and final amount after discount, or Free for subscription codes.', code_usage_redemption: 'Subscription code', code_usage_discount: '{percent}% discount code', code_amount_free: 'Free', admin_no_code_usages: 'No code has been used yet.',
     period_monthly: 'Monthly', period_annual: 'Yearly',
     plan_free: 'Free', plan_plus: 'Plus', plan_pro: 'Pro', plan_ultimate: 'Ultimate', plan_national_day: 'Saudi National Day Offer',
-    national_day_occasion: 'Saudi National Day',
-    national_day_slogan: 'Our Pride Is In Our Nature',
-    national_day_annual_badge: 'A full year at an exceptional price',
-    national_day_full_year: 'full year',
-    national_day_ultimate_features: 'All Ultimate features',
-    national_day_saving: 'Save SAR 203.99',
-    national_day_subscribe: 'Get the offer 🇸🇦',
-    current_plan_label: 'Your current plan: {plan}',
-    days_remaining_label: '⏳ {n} days left until your subscription ends',
-    current_plan_badge: '✅ Your current plan',
-    sar_label: 'SAR', free_label: 'Free',
-    feat_library_limited: '📚 Maximum books in your library: {n}',
-    feat_library_unlimited: '📚 Unlimited books in your library',
-    feat_solo_limited: '🎯 Solo sessions per day: {n}',
-    feat_solo_unlimited: '🎯 Unlimited solo sessions per day',
-    feat_group_limited: '👥 Group sessions per day: {n}',
-    feat_group_unlimited: '👥 Unlimited group sessions per day',
-    feat_lesson_none: '🖍️ Live lessons are not included',
-    feat_lesson_limited: '🖍️ Live lessons per day: {n}',
-    feat_lesson_unlimited: '🖍️ Unlimited live lessons per day',
-    feat_ai_assistant_limited: '🤖 AI Assistant messages per day: {n}',
-    feat_ai_assistant_unlimited: '🤖 Unlimited AI Assistant messages',
-    feat_archive_limited: '📂 Sessions saved in your archive: {n}',
-    feat_archive_unlimited: '📂 All sessions saved in your archive',
-    feat_performance_limited: '📊 Quiz results saved in performance: {n}',
-    feat_performance_unlimited: '📊 Complete performance history for all quizzes',
-    btn_subscribe: 'Subscribe',
-    btn_start_trial: 'Try 3 days free',
-    auto_renew_on: 'Auto-renewal is on',
-    auto_renew_off: 'Auto-renewal is off',
-    btn_cancel_auto_renew: 'Cancel auto-renewal',
-    btn_resume_auto_renew: 'Resume auto-renewal',
-    trial_badge: 'You are on the free trial',
-    trial_offer_title: '🎁 A 3-day free trial is available',
-    trial_nudge_desc: 'Choose a plan and try it before the first charge.',
-    trial_nudge_action: 'View plans',
-    payment_modal_heading: 'Complete Payment',
-    payment_recurring_disclosure: '{amount} SAR will be charged now, then your subscription renews automatically at the same price every {period}. You can stop renewal anytime and keep access until the end date.',
-    payment_not_ready_msg: 'Payment is unavailable right now, please try again later',
-    payment_processing_msg: '⏳ Activating your subscription...',
-    payment_success_msg: '✅ Payment successful! Your subscription is now active',
-    payment_delayed_msg: 'Payment is under review - your subscription will activate within minutes',
-    payment_active_subscription_msg: 'Your subscription is already active. A new payment cannot be opened until it expires.',
     settings_private_profile: '🔒 Fully Private Profile',
     settings_private_profile_desc: 'If enabled, no one can see your profile except your name',
     settings_show_performance: '📊 Show Performance on Profile',
@@ -7680,7 +7218,6 @@ document.getElementById('globalBackBtn').addEventListener('click', () => {
   if (!prev) return;
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   prev.forEach(show);
   updateGlobalBackButton();
 });
@@ -7760,7 +7297,6 @@ function goToJoinRoomWithCode(code) {
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form');
   show('room-join-form');
   document.getElementById('joinRoomCode').value = code.toUpperCase();
@@ -7952,7 +7488,6 @@ function onAuthSuccess(session) {
       if (me.must_change_password) {
         TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
         hide('login-form'); hide('signup-form');
         hide('sidebar'); // بوابة صلبة فعليًا - ما نخلي السايد بار يفتح مسارات ثانية يتفادى بيها المستخدم البوابة
         navHistory = [];
@@ -8014,13 +7549,6 @@ function onAuthSuccess(session) {
       .catch(() => {});
   });
   startActiveHeartbeat();
-
-  // نموذج ميسر المدمج يتطلب callback_url صالح (حتى بدون إعادة توجيه فعلية
-  // ملموسة بأغلب الحالات) - فلو المستخدم رجع فعليًا لصفحتنا بعد تدفّق دفع
-  // (مثلاً Apple Pay أو 3D Secure يحتاجون تحويل كامل)، نكمل متابعة تفعيل
-  // الاشتراك المعلّق من جديد بعد إعادة تحميل الصفحة
-  resumePendingSubscriptionCheck();
-  if (!currentUserRole && typeof maybeOfferTrialPassively === 'function') maybeOfferTrialPassively();
 }
 
 // Supabase يجدد access_token تلقائيًا بالخلفية - نتابع آخر نسخة عشان الطلبات
@@ -8214,7 +7742,6 @@ document.getElementById('loginRequiredLoginBtn').addEventListener('click', () =>
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('signup-form');
   show('login-form');
   updateGlobalBackButton();
@@ -8224,7 +7751,6 @@ document.getElementById('loginRequiredSignupBtn').addEventListener('click', () =
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form');
   show('signup-form');
   updateGlobalBackButton();
@@ -8233,7 +7759,6 @@ document.getElementById('guestLoginPromptBtn').addEventListener('click', () => {
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('signup-form');
   show('login-form');
   updateGlobalBackButton();
@@ -8257,7 +7782,7 @@ function showPerformanceDashboard() { showAccountScreen('step-performance'); }
 function showLibraryScreen() { showAccountScreen('step-library'); }
 function showArchiveScreen() { showAccountScreen('step-archive'); }
 function showFriendsScreen() { showAccountScreen('step-friends'); }
-function showSettingsScreen() { hide('trialNudge'); showAccountScreen('step-settings'); loadSubscriptionSection(); }
+function showSettingsScreen() { showAccountScreen('step-settings'); }
 function showProfileScreen() { showAccountScreen('step-profile'); }
 function showNotesScreen() { showAccountScreen('step-notes'); loadNotesScreen(); }
 function showAssignmentsScreen() { showAccountScreen('step-assignments'); loadAssignmentsScreen(); }
@@ -8401,7 +7926,6 @@ function goToHomeScreen() {
   } else {
     TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
     hide('login-form'); hide('signup-form');
     show('mode-select');
   }
@@ -8873,467 +8397,7 @@ document.getElementById('settingsViewProfileBtn').addEventListener('click', () =
   showProfileScreen(currentUserId);
 });
 
-// ---------- الاشتراكات المتجددة وتجربة 3 أيام ----------
-let subscriptionPlansCache = null;
-let subscriptionMeCache = null;
-let subscriptionTrialOfferCache = null;
-let subscriptionPeriod = 'monthly';
-let moyasarPublishableKey = null;
-let pendingSubscriptionOrder = null;
-let pendingTrialChoice = null;
-let cardModalMode = 'trial';
-let subscriptionDiscountCodeDetails = null;
-const PENDING_ORDER_STORAGE_KEY = 'zakiy_pending_subscription_order';
-const PENDING_TRIAL_STORAGE_KEY = 'zakiy_pending_subscription_trial';
-const PENDING_CARD_STORAGE_KEY = 'zakiy_pending_renewal_card';
-
-function hasActivePaidSubscription() {
-  return Boolean(subscriptionMeCache?.tier && subscriptionMeCache.tier !== 'free');
-}
-
-function formatSubscriptionDate(value) {
-  if (!value) return '';
-  return new Date(value).toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
-async function loadSubscriptionSection() {
-  const section = document.getElementById('settingsSubscriptionSection');
-  if (!currentUserId || currentUserRole) { section.classList.add('hidden'); return; }
-  section.classList.remove('hidden');
-  document.getElementById('subscriptionMsg').textContent = '';
-  try {
-    const [plansData, meData, trialData] = await Promise.all([
-      apiCall('GET', '/api/subscription/plans'),
-      apiCall('GET', '/api/subscription/me'),
-      apiCall('POST', '/api/subscription/trial-offer', { context: 'settings' }),
-    ]);
-    subscriptionPlansCache = plansData.plans;
-    moyasarPublishableKey = plansData.moyasar_publishable_key;
-    subscriptionMeCache = meData;
-    subscriptionTrialOfferCache = trialData;
-    renderSubscriptionPlans();
-  } catch (e) {
-    document.getElementById('subscriptionCurrentPlan').textContent = e.message;
-  }
-}
-
-function renderBillingPanel() {
-  const panel = document.getElementById('subscriptionBillingPanel');
-  const billing = subscriptionMeCache?.billing;
-  if (!billing || !hasActivePaidSubscription()) { panel.classList.add('hidden'); panel.innerHTML = ''; return; }
-  const endDate = formatSubscriptionDate(billing.current_period_end || subscriptionMeCache.expires_at);
-  const stateText = billing.auto_renew ? t('auto_renew_on') : t('auto_renew_off');
-  const cardText = billing.payment_last_four ? ` • ${billing.payment_brand || ''} •••• ${billing.payment_last_four}` : '';
-  panel.innerHTML = `
-    <strong>${billing.is_trial ? t('trial_badge') : stateText}</strong>${cardText}
-    <div>${billing.auto_renew
-      ? `موعد ${billing.is_trial ? 'أول خصم' : 'التجديد القادم'}: ${endDate}`
-      : `اشتراكك يظل شغالًا حتى ${endDate} ولن يُخصم مبلغ جديد.`}</div>
-    ${billing.has_card ? '' : `<div>لا توجد بطاقة محفوظة للتجديد التلقائي. أضف بطاقة ليتجدد اشتراكك تلقائيًا بعد ${endDate}.</div>`}
-    <div class="subscription-billing-actions">
-      ${billing.has_card
-        ? `<button class="${billing.auto_renew ? 'danger' : 'primary'}" id="toggleAutoRenewBtn">${billing.auto_renew ? t('btn_cancel_auto_renew') : t('btn_resume_auto_renew')}</button>`
-        : `<button class="primary" id="addRenewalCardBtn">إضافة بطاقة للتجديد التلقائي</button>`}
-    </div>`;
-  panel.classList.remove('hidden');
-  document.getElementById('toggleAutoRenewBtn')?.addEventListener('click', () => setAutoRenew(!billing.auto_renew));
-  document.getElementById('addRenewalCardBtn')?.addEventListener('click', () => openRenewalCardModal(endDate));
-}
-
-function renderTrialOffer() {
-  const el = document.getElementById('subscriptionTrialOffer');
-  if (!subscriptionTrialOfferCache?.available || hasActivePaidSubscription()) {
-    el.classList.add('hidden'); el.innerHTML = ''; return;
-  }
-  el.innerHTML = `<strong>${t('trial_offer_title')}</strong><div>اختر الباقة والمدة بالأسفل. لن يُحصّل سعر الباقة الآن، وبعد 3 أيام يبدأ الخصم والتجديد التلقائي ما لم تلغِ قبل نهاية التجربة.</div>`;
-  el.classList.remove('hidden');
-}
-
-function renderSubscriptionPlans() {
-  if (!subscriptionPlansCache) return;
-  const currentTier = subscriptionMeCache?.tier || 'free';
-  const currentPlan = subscriptionPlansCache[currentTier];
-  document.getElementById('subscriptionCurrentPlan').textContent = t('current_plan_label', { plan: currentPlan ? (currentLang === 'en' ? currentPlan.name_en : currentPlan.name_ar) : currentTier });
-  const daysEl = document.getElementById('subscriptionDaysRemaining');
-  const daysRemaining = subscriptionMeCache?.days_remaining;
-  if (daysRemaining) { daysEl.textContent = t('days_remaining_label', { n: daysRemaining }); daysEl.classList.remove('hidden'); }
-  else daysEl.classList.add('hidden');
-  renderBillingPanel();
-  renderTrialOffer();
-  const grid = document.getElementById('subscriptionPlansGrid');
-  const checkoutLocked = currentTier !== 'free';
-  const orderedPlans = Object.entries(subscriptionPlansCache).sort((a,b) => Number(a[1].sort_order || 100) - Number(b[1].sort_order || 100));
-  grid.innerHTML = orderedPlans.map(([key, plan]) => {
-    if (!plan) return '';
-    const isNationalDay = key === 'national_day';
-    const checkoutPeriod = isNationalDay ? 'annual' : subscriptionPeriod;
-    const basePrice = checkoutPeriod === 'monthly' ? plan.price_monthly : plan.price_annual;
-    const discountPercent = Number(subscriptionDiscountCodeDetails?.discount_percent || 0);
-    const price = key !== 'free' && discountPercent ? Math.round(basePrice * (100 - discountPercent)) / 100 : basePrice;
-    const periodLabel = checkoutPeriod === 'monthly' ? t('period_monthly') : t('period_annual');
-    const isCurrent = key === currentTier;
-    const buyButtons = key === 'free' || checkoutLocked ? '' : `
-      <button class="primary" data-subscribe-plan="${key}" data-subscribe-period="${checkoutPeriod}" style="width:100%;">${isNationalDay ? t('national_day_subscribe') : t('btn_subscribe')}</button>
-      ${subscriptionTrialOfferCache?.available && !isNationalDay ? `<button class="ghost plan-trial-btn" data-trial-plan="${key}">${t('btn_start_trial')}</button>` : ''}`;
-    const nationalDayHeader = isNationalDay ? `
-      <div class="national-day-heading">
-        <img class="national-day-logo" src="/assets/izzna-bitabana-logo.png" alt="${t('national_day_slogan')}" loading="lazy">
-      </div>` : '';
-    return `<div class="plan-card ${isCurrent ? 'current-plan' : ''} ${isNationalDay ? 'national-day-plan' : ''}">
-      ${nationalDayHeader}
-      <div class="plan-name">${escapeHtml(currentLang === 'en' ? plan.name_en : plan.name_ar)}</div>
-      <div class="plan-price">${price > 0 ? `${price} ${t('sar_label')}<small> / ${isNationalDay ? t('national_day_full_year') : periodLabel}</small>${discountPercent ? `<span class="plan-old-price">${basePrice}</span>` : ''}` : t('free_label')}</div>
-      ${discountPercent && key !== 'free' ? `<span class="plan-discount-badge">-${discountPercent}% · ${escapeHtml(subscriptionDiscountCodeDetails.code)}</span>` : ''}
-      ${isNationalDay ? `<div class="national-day-value"><span>${t('national_day_ultimate_features')}</span><b>${t('national_day_saving')}</b></div>` : ''}
-      ${isNationalDay ? '' : `<div class="plan-features">${renderPlanFeatures(plan)}</div>`}
-      ${isCurrent ? `<div class="plan-current-badge">${t('current_plan_badge')}</div>` : buyButtons}
-    </div>`;
-  }).join('');
-  grid.querySelectorAll('[data-subscribe-plan]').forEach(btn => btn.addEventListener('click', () => startCheckout(btn.dataset.subscribePlan, btn.dataset.subscribePeriod)));
-  grid.querySelectorAll('[data-trial-plan]').forEach(btn => btn.addEventListener('click', () => openTrialModal(btn.dataset.trialPlan)));
-}
-
-function renderPlanFeatures(plan) {
-  const feature = (value, limitedKey, unlimitedKey) => (
-    value === null || value === undefined
-      ? t(unlimitedKey)
-      : t(limitedKey, { n: value })
-  );
-  return [
-    feature(plan.library_limit, 'feat_library_limited', 'feat_library_unlimited'),
-    feature(plan.solo_daily, 'feat_solo_limited', 'feat_solo_unlimited'),
-    feature(plan.group_daily, 'feat_group_limited', 'feat_group_unlimited'),
-    plan.lesson_daily === 0
-      ? t('feat_lesson_none')
-      : feature(plan.lesson_daily, 'feat_lesson_limited', 'feat_lesson_unlimited'),
-    feature(plan.ai_assistant_daily, 'feat_ai_assistant_limited', 'feat_ai_assistant_unlimited'),
-    feature(plan.archive_limit, 'feat_archive_limited', 'feat_archive_unlimited'),
-    feature(plan.performance_limit, 'feat_performance_limited', 'feat_performance_unlimited'),
-  ].join('<br>');
-}
-
-document.querySelectorAll('.sub-period-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.sub-period-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    subscriptionPeriod = btn.dataset.period;
-    renderSubscriptionPlans();
-  });
-});
-
-async function startCheckout(plan, selectedPeriod = subscriptionPeriod) {
-  const msg = document.getElementById('subscriptionMsg');
-  if (hasActivePaidSubscription()) {
-    msg.textContent = t('payment_active_subscription_msg');
-    return;
-  }
-  msg.textContent = t('loading');
-  try {
-    const order = await apiCall('POST', '/api/subscription/checkout', { plan, period: selectedPeriod, discount_code: subscriptionDiscountCodeDetails?.code || null });
-    if (order.activated) {
-      subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-      msg.textContent = t('discount_free_activated');
-      renderSubscriptionPlans();
-    } else {
-      msg.textContent = '';
-      openPaymentModal(order);
-    }
-  } catch (e) {
-    msg.textContent = e.message;
-  }
-}
-
-function openPaymentModal(order) {
-  if (hasActivePaidSubscription()) {
-    document.getElementById('subscriptionMsg').textContent = t('payment_active_subscription_msg');
-    return;
-  }
-  if (!moyasarPublishableKey) {
-    document.getElementById('subscriptionMsg').textContent = t('payment_not_ready_msg');
-    return;
-  }
-  pendingSubscriptionOrder = order;
-  localStorage.setItem(PENDING_ORDER_STORAGE_KEY, JSON.stringify(order));
-  document.getElementById('moyasarFormContainer').innerHTML = '';
-  document.getElementById('paymentModalMsg').textContent = '';
-  document.getElementById('paymentRecurringDisclosure').textContent = t('payment_recurring_disclosure', {
-    amount: order.amount,
-    period: order.period === 'monthly' ? 'شهر' : 'سنة',
-  });
-  if (order.discount_percent) {
-    document.getElementById('paymentRecurringDisclosure').textContent += ` ${t('discount_checkout_disclosure', { percent: order.discount_percent, base: order.base_amount })}`;
-  }
-  show('paymentModalOverlay');
-
-  Moyasar.init({
-    element: '.mysr-form',
-    amount: Math.round(order.amount * 100), // ميسر يتوقع المبلغ بالهللة
-    currency: order.currency || 'SAR',
-    description: `Zakiy - ${order.plan} (${order.period})`,
-    publishable_api_key: moyasarPublishableKey,
-    callback_url: window.location.origin + window.location.pathname,
-    methods: ['creditcard', 'applepay'],
-    metadata: { order_id: order.order_id },
-    credit_card: { save_card: true },
-    apple_pay: {
-      country: 'SA',
-      // ميسر يرسل label كـ display_name عند إنشاء جلسة Apple Pay، وهذا
-      // الحقل يقبل ASCII فقط؛ الاسم العربي يجعل نافذة الدفع تُغلق فورًا.
-      label: 'Zakiy',
-      validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate',
-      save_card: true,
-    },
-    on_completed: async function (payment) {
-      document.getElementById('paymentModalMsg').textContent = t('payment_processing_msg');
-      try {
-        await apiCall('POST', `/api/subscription/orders/${order.order_id}/payment-method`, { payment_id: payment.id });
-      } catch (e) {
-        document.getElementById('paymentModalMsg').textContent = `${t('payment_processing_msg')} — ${e.message}`;
-      }
-      pollSubscriptionActivation();
-    },
-  });
-}
-
-function closePaymentModal() {
-  hide('paymentModalOverlay');
-  document.getElementById('moyasarFormContainer').innerHTML = '';
-  pendingSubscriptionOrder = null;
-  localStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
-}
-document.getElementById('paymentModalCloseBtn').addEventListener('click', closePaymentModal);
-
-// يستأنف متابعة طلب معلّق بعد ما المستخدم يرجع لصفحتنا من تدفّق دفع أعاد
-// تحميل الصفحة كاملة (Apple Pay/3D Secure) - يُستدعى بعد كل نجاح دخول
-async function resumePendingSubscriptionCheck() {
-  await resumePendingTrialCheck();
-  await resumePendingRenewalCardCheck();
-  const raw = localStorage.getItem(PENDING_ORDER_STORAGE_KEY);
-  if (!raw) return;
-  // ننظّف أي معطيات رجّعها ميسر بالرابط (id/status/message) عشان يبقى نظيف
-  if (window.location.search) {
-    history.replaceState(null, '', window.location.pathname + window.location.hash);
-  }
-  let order;
-  try { order = JSON.parse(raw); } catch (e) { localStorage.removeItem(PENDING_ORDER_STORAGE_KEY); return; }
-  // نفشل بشكل مغلق: لا نظهر أي نافذة دفع/متابعة قبل التأكد سيرفريًا أن
-  // الحساب ما زال مجانيًا. لو كان اشتراكه فعالًا ننظف الطلب القديم نهائيًا.
-  try {
-    subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-  } catch (e) {
-    return;
-  }
-  if (hasActivePaidSubscription()) {
-    pendingSubscriptionOrder = null;
-    localStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
-    hide('paymentModalOverlay');
-    showSettingsScreen();
-    document.getElementById('subscriptionMsg').textContent = t('payment_active_subscription_msg');
-    renderSubscriptionPlans();
-    return;
-  }
-  showSettingsScreen();
-  pendingSubscriptionOrder = order;
-  show('paymentModalOverlay');
-  document.getElementById('moyasarFormContainer').innerHTML = '';
-  document.getElementById('paymentModalMsg').textContent = t('payment_processing_msg');
-  pollSubscriptionActivation();
-}
-
-// يتحقق من /api/subscription/me كل ٣ ثواني (لين ١٢ محاولة ~ دقيقة) لين
-// تنعكس حالة الدفع بعد ما ويبهوك ميسر يوصل ويفعّل الاشتراك بالباك إند
-async function pollSubscriptionActivation(attempt = 0) {
-  if (!pendingSubscriptionOrder || attempt >= 12) {
-    if (attempt >= 12) document.getElementById('paymentModalMsg').textContent = t('payment_delayed_msg');
-    return;
-  }
-  await new Promise(r => setTimeout(r, 3000));
-  try {
-    const me = await apiCall('GET', '/api/subscription/me');
-    if (me.tier === pendingSubscriptionOrder.plan) {
-      subscriptionMeCache = me;
-      document.getElementById('paymentModalMsg').textContent = t('payment_success_msg');
-      renderSubscriptionPlans();
-      localStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
-      setTimeout(() => {
-        closePaymentModal();
-        // ينزل تلقائيًا لقسم الاشتراك عشان يشوف التأكيد مباشرة، خصوصًا لو
-        // رجع لتو من صفحة دفع خارجية وصفحة الإعدادات فتحت من أعلاها
-        document.getElementById('settingsSubscriptionSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 2000);
-      return;
-    }
-  } catch (e) { /* تجاهل، نحاول مرة ثانية */ }
-  pollSubscriptionActivation(attempt + 1);
-}
-
-async function setAutoRenew(enabled) {
-  const billing = subscriptionMeCache?.billing;
-  const until = formatSubscriptionDate(billing?.current_period_end || subscriptionMeCache?.expires_at);
-  if (!enabled && !confirm(`هل أنت متأكد من إلغاء التجديد التلقائي؟ سيبقى اشتراكك شغالًا حتى ${until} ولن يُلغى الآن.`)) return;
-  const msg = document.getElementById('subscriptionMsg');
-  msg.textContent = t('loading');
-  try {
-    await apiCall('POST', '/api/subscription/auto-renew', { enabled });
-    subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-    msg.textContent = enabled ? '✅ تم تفعيل التجديد التلقائي من جديد.' : `✅ توقف التجديد. اشتراكك مستمر حتى ${until}.`;
-    renderSubscriptionPlans();
-  } catch (e) { msg.textContent = e.message; }
-}
-
-async function openTrialModal(plan) {
-  if (!moyasarPublishableKey) { document.getElementById('subscriptionMsg').textContent = t('payment_not_ready_msg'); return; }
-  try {
-    pendingTrialChoice = await apiCall('POST', '/api/subscription/trial/prepare', { plan, period: subscriptionPeriod });
-    const periodLabel = subscriptionPeriod === 'monthly' ? 'شهريًا' : 'سنويًا';
-    document.getElementById('trialDisclosure').innerHTML = `لن يُحصّل سعر الباقة الآن. تبدأ تجربة <b>3 أيام</b>، ثم في ${formatSubscriptionDate(pendingTrialChoice.trial_ends_at)} يُخصم <b>${pendingTrialChoice.amount} ريال ${periodLabel}</b> ويبدأ التجديد التلقائي. تقدر تلغي قبلها بلا خصم. قد يظهر تفويض مؤقت بقيمة ريال واحد من البنك للتحقق من البطاقة ثم يُفك تلقائيًا؛ ليس رسومًا للمنصة.`;
-    cardModalMode = 'trial';
-    document.getElementById('trialModalTitle').textContent = 'تجربة مجانية لمدة 3 أيام';
-    document.getElementById('trialConsentText').textContent = 'أفهم أن التجربة 3 أيام، وبعدها يُخصم سعر الباقة المختارة ويبدأ التجديد التلقائي ما لم ألغِ قبل انتهائها.';
-    document.getElementById('trialStartBtn').textContent = 'إضافة البطاقة وبدء التجربة';
-    document.getElementById('trialModalMsg').textContent = '';
-    document.getElementById('trialConsent').checked = false;
-    show('trialModalOverlay');
-  } catch (e) { document.getElementById('subscriptionMsg').textContent = e.message; }
-}
-
-function openRenewalCardModal(endDate) {
-  if (!moyasarPublishableKey) { document.getElementById('subscriptionMsg').textContent = t('payment_not_ready_msg'); return; }
-  cardModalMode = 'renewal';
-  document.getElementById('trialModalTitle').textContent = 'إضافة بطاقة للتجديد التلقائي';
-  document.getElementById('trialDisclosure').textContent = `لن يُخصم شيء الآن. سيُجدَّد اشتراكك تلقائيًا من هذه البطاقة بعد ${endDate}، وتقدر تلغي التجديد في أي وقت قبلها. قد يظهر تفويض مؤقت بقيمة ريال واحد للتحقق من البطاقة ثم يُفك تلقائيًا.`;
-  document.getElementById('trialConsentText').textContent = 'أوافق على تجديد اشتراكي تلقائيًا من هذه البطاقة ما لم ألغِ التجديد قبل موعده.';
-  document.getElementById('trialStartBtn').textContent = 'حفظ البطاقة';
-  document.getElementById('trialModalMsg').textContent = '';
-  document.getElementById('trialConsent').checked = false;
-  show('trialModalOverlay');
-}
-
-function closeTrialModal() { hide('trialModalOverlay'); pendingTrialChoice = null; cardModalMode = 'trial'; }
-document.getElementById('trialModalCloseBtn').addEventListener('click', closeTrialModal);
-
-document.getElementById('trialCardNumber').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
-});
-
-document.getElementById('trialCardForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const renewalMode = cardModalMode === 'renewal';
-  if ((!renewalMode && !pendingTrialChoice) || !document.getElementById('trialConsent').checked) return;
-  const button = document.getElementById('trialStartBtn');
-  const msg = document.getElementById('trialModalMsg');
-  button.disabled = true; msg.textContent = 'جاري توثيق البطاقة بأمان عبر ميسر...';
-  const fields = new URLSearchParams({
-    name: document.getElementById('trialCardName').value.trim(),
-    number: document.getElementById('trialCardNumber').value.replace(/\D/g, ''),
-    month: document.getElementById('trialCardMonth').value.trim(),
-    year: document.getElementById('trialCardYear').value.trim().slice(-2),
-    cvc: document.getElementById('trialCardCvc').value.trim(),
-    callback_url: renewalMode ? `${window.location.origin}/?subscription_card=return` : pendingTrialChoice.callback_url,
-  });
-  try {
-    const response = await fetch('https://api.moyasar.com/v1/tokens', {
-      method: 'POST',
-      headers: { 'Authorization': `Basic ${btoa(`${moyasarPublishableKey}:`)}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: fields.toString(),
-    });
-    const token = await response.json().catch(() => ({}));
-    if (!response.ok || !token.id) throw new Error(token.message || 'تعذر توثيق البطاقة');
-    if (renewalMode) {
-      localStorage.setItem(PENDING_CARD_STORAGE_KEY, token.id);
-      const attached = await apiCall('POST', '/api/subscription/payment-method/attach', { token_id: token.id });
-      if (attached.status === 'active') await finishRenewalCard();
-      else if (attached.verification_url) location.href = attached.verification_url;
-      else throw new Error('لم يصل رابط توثيق البطاقة من ميسر');
-      return;
-    }
-    const pending = { token_id: token.id, plan: pendingTrialChoice.plan, period: pendingTrialChoice.period };
-    localStorage.setItem(PENDING_TRIAL_STORAGE_KEY, JSON.stringify(pending));
-    const attached = await apiCall('POST', '/api/subscription/trial/attach-token', pending);
-    if (attached.status === 'active') {
-      await confirmPendingTrial();
-    } else if (attached.verification_url || token.verification_url) {
-      location.href = attached.verification_url || token.verification_url;
-    } else throw new Error('لم يصل رابط توثيق البطاقة من ميسر');
-  } catch (error) {
-    msg.textContent = error.message;
-    button.disabled = false;
-  }
-});
-
-async function confirmPendingTrial(attempt = 0) {
-  try {
-    await apiCall('POST', '/api/subscription/trial/confirm', {});
-    localStorage.removeItem(PENDING_TRIAL_STORAGE_KEY);
-    hide('trialModalOverlay');
-    subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-    showSettingsScreen();
-    document.getElementById('subscriptionMsg').textContent = '✅ بدأت تجربتك المجانية. لن يُخصم سعر الباقة إلا بعد 3 أيام ما لم تلغِ التجديد.';
-    renderSubscriptionPlans();
-    return true;
-  } catch (e) {
-    if (attempt < 11 && /توثيق|يكتمل|معلق/.test(e.message)) {
-      await new Promise(resolve => setTimeout(resolve, 3000));
-      return confirmPendingTrial(attempt + 1);
-    }
-    const msg = document.getElementById('trialModalMsg');
-    if (msg) msg.textContent = e.message;
-    return false;
-  }
-}
-
-async function finishRenewalCard() {
-  localStorage.removeItem(PENDING_CARD_STORAGE_KEY);
-  hide('trialModalOverlay');
-  cardModalMode = 'trial';
-  subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-  showSettingsScreen();
-  document.getElementById('subscriptionMsg').textContent = '✅ تم حفظ البطاقة وتفعيل التجديد التلقائي.';
-  renderSubscriptionPlans();
-}
-
-async function resumePendingRenewalCardCheck() {
-  const tokenId = localStorage.getItem(PENDING_CARD_STORAGE_KEY);
-  if (!tokenId) return;
-  if (window.location.search.includes('subscription_card')) history.replaceState(null, '', window.location.pathname);
-  try {
-    const attached = await apiCall('POST', '/api/subscription/payment-method/attach', { token_id: tokenId });
-    if (attached.status === 'active') await finishRenewalCard();
-    else localStorage.removeItem(PENDING_CARD_STORAGE_KEY);
-  } catch (e) {
-    localStorage.removeItem(PENDING_CARD_STORAGE_KEY);
-    showSettingsScreen();
-    document.getElementById('subscriptionMsg').textContent = e.message;
-  }
-}
-
-async function resumePendingTrialCheck() {
-  if (!localStorage.getItem(PENDING_TRIAL_STORAGE_KEY)) return;
-  if (window.location.search.includes('subscription_trial')) history.replaceState(null, '', window.location.pathname);
-  await confirmPendingTrial();
-}
-
-async function showTrialNudge(context) {
-  if (!currentAccessToken || currentUserRole || sessionStorage.getItem('zakiy_trial_nudge_dismissed')) return;
-  if (!document.getElementById('step-settings').classList.contains('hidden')) return;
-  try {
-    const offer = await apiCall('POST', '/api/subscription/trial-offer', { context });
-    if (!offer.available) return;
-    subscriptionTrialOfferCache = offer;
-    show('trialNudge');
-  } catch (_) { /* العرض اختياري ولا يعطل الميزة الأصلية */ }
-}
-
-function offerTrialAtPaywall() { showTrialNudge('paywall'); }
-function maybeOfferTrialPassively() { setTimeout(() => showTrialNudge('passive'), 8000); }
-document.getElementById('trialNudgeCloseBtn').addEventListener('click', () => {
-  hide('trialNudge'); sessionStorage.setItem('zakiy_trial_nudge_dismissed', '1');
-});
-document.getElementById('trialNudgeOpenBtn').addEventListener('click', () => {
-  hide('trialNudge'); showSettingsScreen();
-  setTimeout(() => document.getElementById('settingsSubscriptionSection').scrollIntoView({ behavior: 'smooth' }), 50);
-});
-
+// ---------- إعدادات الحساب (الاسم/كلمة المرور/الجوال) ----------
 document.getElementById('settingsSaveNameBtn').addEventListener('click', async () => {
   const newName = document.getElementById('settingsUsernameInput').value.trim();
   if (!newName) { showError('settingsNameMsg', t('err_name_required')); return; }
@@ -9926,7 +8990,6 @@ document.getElementById('hostCreateBtn').addEventListener('click', async () => {
     });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 402) offerTrialAtPaywall();
       throw new Error(data.error || t('err_create_room_failed'));
     }
 
@@ -9985,7 +9048,6 @@ socket.on('room_state', data => {
   // ظاهرة "تحت" شاشة الكلاس
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form'); hide('step-force-password-change');
   updateGlobalBackButton();
 
@@ -10713,7 +9775,6 @@ uploadBtn.addEventListener('click', async () => {
     });
     const uploadData = await uploadRes.json();
     if (!uploadRes.ok) {
-      if (uploadRes.status === 402) offerTrialAtPaywall();
       throw new Error(uploadData.error || t('err_upload_failed'));
     }
 
@@ -11735,7 +10796,6 @@ async function apiCall(method, path, body) {
   const res = await fetch(`${API_BASE}${path}`, opts);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 402 && typeof offerTrialAtPaywall === 'function') offerTrialAtPaywall();
     throw new Error(data.error || t('err_unexpected'));
   }
   return data;
@@ -11751,7 +10811,6 @@ const INSTITUTIONAL_DASHBOARD_SCREENS = {
 function routeByRole(role) {
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form'); hide('step-force-password-change');
   show('sidebar');
   const wrapEl = document.querySelector('.wrap');
@@ -11876,7 +10935,7 @@ function exportQrBooklet(students) {
   });
 }
 // ---------- Admin: تحليلات نمو المنصة والاشتراكات ----------
-let adminAnalyticsPeriod = '30d';
+let adminAnalyticsPeriod = 'all';
 
 function adminNumber(value, digits = 0) {
   return new Intl.NumberFormat(currentLang === 'en' ? 'en-US' : 'ar-SA', {
@@ -12087,9 +11146,7 @@ function wireAdminSchoolBulkActions(tbody) {
 }
 
 async function loadAdminDashboard() {
-  loadPlatformFreeAccess();
   loadAdminAnalytics();
-  if (typeof loadAdminCommerceManagement === 'function') loadAdminCommerceManagement();
   const tbody = document.getElementById('adminSchoolsTableBody');
   document.getElementById('adminSchoolsBulkToolbar')?.classList.add('hidden');
   const selectAll = document.getElementById('adminSchoolsSelectAll');
@@ -12165,49 +11222,6 @@ async function loadAdminDashboard() {
   }
 }
 
-function isoToLocalInput(value) {
-  if (!value) return '';
-  const date = new Date(value);
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 16);
-}
-
-async function loadPlatformFreeAccess() {
-  const status = document.getElementById('platformFreeAccessStatus');
-  if (!status) return;
-  try {
-    const data = await apiCall('GET', '/api/admin/platform-access');
-    document.getElementById('platformFreeAccessEnabled').checked = !!data.free_access_enabled;
-    document.getElementById('platformFreeAccessStart').value = isoToLocalInput(data.free_access_starts_at);
-    document.getElementById('platformFreeAccessEnd').value = isoToLocalInput(data.free_access_ends_at);
-    status.textContent = data.free_access_active ? t('admin_free_access_active') : (data.free_access_enabled ? t('admin_free_access_scheduled') : t('admin_free_access_inactive'));
-    status.style.color = data.free_access_active ? 'var(--teal)' : '';
-  } catch (e) {
-    status.textContent = '';
-    showError('platformFreeAccessError', e.message);
-  }
-}
-
-document.getElementById('savePlatformFreeAccessBtn').addEventListener('click', async () => {
-  clearError('platformFreeAccessError');
-  const button = document.getElementById('savePlatformFreeAccessBtn');
-  const startValue = document.getElementById('platformFreeAccessStart').value;
-  const endValue = document.getElementById('platformFreeAccessEnd').value;
-  const payload = {
-    free_access_enabled: document.getElementById('platformFreeAccessEnabled').checked,
-    free_access_starts_at: startValue ? new Date(startValue).toISOString() : null,
-    free_access_ends_at: endValue ? new Date(endValue).toISOString() : null,
-  };
-  button.disabled = true;
-  try {
-    await apiCall('PUT', '/api/admin/platform-access', payload);
-    await loadPlatformFreeAccess();
-  } catch (e) {
-    showError('platformFreeAccessError', e.message);
-  } finally {
-    button.disabled = false;
-  }
-});
 document.getElementById('createSchoolBtn').addEventListener('click', async () => {
   clearError('createSchoolError');
   const name = document.getElementById('newSchoolName').value.trim();
@@ -12949,7 +11963,6 @@ document.getElementById('studentScheduleNavBtn').addEventListener('click', async
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   show('step-student-schedule');
   updateGlobalBackButton();
   const wrap = document.getElementById('studentScheduleWrap');
@@ -12992,7 +12005,6 @@ socket.on('new_notification', () => refreshUnreadBadge());
 function showMessagesScreen() {
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form'); hide('signup-form');
   show('sidebar');
   show('step-messages');
@@ -18530,7 +17542,6 @@ handwritingInput.addEventListener('change', async () => {
     });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 402) offerTrialAtPaywall();
       throw new Error(data.error || t('handwriting_failed'));
     }
     document.getElementById('handwritingResult').value = data.text;
@@ -19419,208 +18430,6 @@ function smartQuranInit() {
 }
 
 smartQuranInit();
-// ============================================================================
-// ---------- أكواد الاشتراك والخصم + إدارة الباقات للأدمن العام ----------
-// ============================================================================
-let adminCommerceCache = null;
-
-function normalizeOfferCodeInput(input) {
-  input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-}
-
-async function redeemSubscriptionCode() {
-  const input = document.getElementById('subscriptionRedeemCode');
-  const msg = document.getElementById('subscriptionRedeemMsg');
-  const button = document.getElementById('subscriptionRedeemBtn');
-  const code = input.value.trim().toUpperCase();
-  if (!/^[A-Z0-9]{10}$/.test(code)) { showError('subscriptionRedeemMsg', t('redeem_invalid')); return; }
-  if (!confirm(t('redeem_confirm'))) return;
-  button.disabled = true; msg.textContent = t('loading');
-  try {
-    const result = await apiCall('POST', '/api/subscription/redeem', { code });
-    subscriptionMeCache = await apiCall('GET', '/api/subscription/me');
-    input.value = '';
-    msg.innerHTML = `<div class="desc" style="color:var(--teal)">✅ ${escapeHtml(t('redeem_success', { date: formatSubscriptionDate(result.expires_at) }))}</div>`;
-    renderSubscriptionPlans();
-  } catch (error) { showError('subscriptionRedeemMsg', error.message); }
-  finally { button.disabled = false; }
-}
-
-async function applySubscriptionDiscount() {
-  const input = document.getElementById('subscriptionDiscountCode');
-  const button = document.getElementById('subscriptionDiscountApplyBtn');
-  const code = input.value.trim().toUpperCase();
-  if (!/^[A-Z0-9]{3,20}$/.test(code)) { showError('subscriptionDiscountMsg', t('discount_invalid')); return; }
-  button.disabled = true;
-  try {
-    subscriptionDiscountCodeDetails = await apiCall('POST', '/api/subscription/discount/validate', { code });
-    document.getElementById('subscriptionDiscountMsg').innerHTML = `<div class="subscription-discount-applied">✅ ${escapeHtml(t('discount_applied', { percent: subscriptionDiscountCodeDetails.discount_percent }))}</div>`;
-    document.getElementById('subscriptionDiscountClearBtn').classList.remove('hidden');
-    input.disabled = true; button.classList.add('hidden');
-    renderSubscriptionPlans();
-  } catch (error) { showError('subscriptionDiscountMsg', error.message); }
-  finally { button.disabled = false; }
-}
-
-function clearSubscriptionDiscount() {
-  subscriptionDiscountCodeDetails = null;
-  const input = document.getElementById('subscriptionDiscountCode');
-  input.value = ''; input.disabled = false;
-  document.getElementById('subscriptionDiscountApplyBtn').classList.remove('hidden');
-  document.getElementById('subscriptionDiscountClearBtn').classList.add('hidden');
-  clearError('subscriptionDiscountMsg');
-  renderSubscriptionPlans();
-}
-
-const ADMIN_PLAN_FIELDS = [
-  ['name_ar','الاسم بالعربي','text'], ['name_en','الاسم بالإنجليزي','text'],
-  ['price_monthly','السعر الشهري','number'], ['price_annual','السعر السنوي','number'],
-  ['library_limit','حد الكتب','number'], ['solo_daily','الجلسات الفردية/يوم','number'],
-  ['group_daily','الجلسات الجماعية/يوم','number'], ['lesson_daily','الدروس المباشرة/يوم','number'],
-  ['ai_assistant_daily','رسائل المساعد/يوم','number'], ['archive_limit','حد الأرشيف','number'],
-  ['performance_limit','حد نتائج الأداء','number'], ['sort_order','ترتيب العرض','number'],
-];
-
-function adminPlanFormHtml(plan = {}, prefix = 'admin-plan', isNew = false) {
-  const keyField = isNew ? `<label>المعرّف الإنجليزي (اختياري)<input class="text-input" data-plan-field="plan_key" value="" placeholder="starter"></label>` : '';
-  const fields = ADMIN_PLAN_FIELDS.map(([key,label,type]) => {
-    const value = plan[key] === null || plan[key] === undefined ? '' : plan[key];
-    const placeholder = key.includes('limit') || key.includes('daily') ? 'فارغ = بلا حدود' : '';
-    return `<label>${label}<input class="text-input" data-plan-field="${key}" type="${type}" min="0" value="${escapeHtml(value)}" placeholder="${placeholder}"></label>`;
-  }).join('');
-  return `<div class="admin-plan-form" data-plan-form="${escapeHtml(prefix)}">${keyField}${fields}</div>
-    <div class="admin-plan-checks">
-      <label><input type="checkbox" data-plan-field="is_active" ${plan.is_active !== false ? 'checked' : ''}> مفعّلة</label>
-      <label><input type="checkbox" data-plan-field="is_public" ${plan.is_public !== false ? 'checked' : ''}> تظهر للمستخدمين</label>
-      <label><input type="checkbox" data-plan-field="trial_eligible" ${plan.trial_eligible !== false ? 'checked' : ''}> تدعم التجربة</label>
-      <label><input type="checkbox" data-plan-field="unlimited_access" ${plan.unlimited_access ? 'checked' : ''}> وصول كامل بلا حدود</label>
-    </div>`;
-}
-
-function collectAdminPlanForm(container) {
-  const data = {};
-  container.querySelectorAll('[data-plan-field]').forEach(input => {
-    if (input.type === 'checkbox') data[input.dataset.planField] = input.checked;
-    else if (input.type === 'number') data[input.dataset.planField] = input.value === '' ? null : Number(input.value);
-    else data[input.dataset.planField] = input.value.trim();
-  });
-  return data;
-}
-
-function adminCommerceDate(value) {
-  return value ? new Date(value).toLocaleString(currentLang === 'en' ? 'en-US' : 'ar-SA') : '—';
-}
-
-function adminPlanDisplayName(plan) { return currentLang === 'en' ? plan.name_en : plan.name_ar; }
-
-function adminCodeUsageAmount(row) {
-  if (row.is_free || Number(row.amount) <= 0) return `<span class="admin-code-payment free">${escapeHtml(t('code_amount_free'))}</span>`;
-  const amount = typeof adminCurrency === 'function' ? adminCurrency(row.amount) : `${Number(row.amount).toFixed(2)} SAR`;
-  return `<span class="admin-code-payment paid">${escapeHtml(amount)}</span>`;
-}
-
-function renderAdminCommerce(data) {
-  adminCommerceCache = data;
-  const editor = document.getElementById('adminPlansEditor');
-  editor.innerHTML = data.plans.map(plan => `<article class="admin-plan-editor" data-admin-plan="${escapeHtml(plan.plan_key)}">
-    <header><div><strong>${escapeHtml(adminPlanDisplayName(plan))}</strong> <code>${escapeHtml(plan.plan_key)}</code></div><span class="admin-code-state ${plan.is_active ? 'available' : 'expired'}">${plan.is_active ? 'فعال' : 'مخفي'}</span></header>
-    ${adminPlanFormHtml(plan, plan.plan_key)}
-    <div class="actions"><button class="primary" data-save-plan="${escapeHtml(plan.plan_key)}">حفظ التعديلات</button>${!['free','owner'].includes(plan.plan_key) ? `<button class="ghost" data-delete-plan="${escapeHtml(plan.plan_key)}" style="color:var(--danger)">حذف/إخفاء</button>` : ''}</div>
-  </article>`).join('');
-  document.getElementById('adminNewPlanForm').innerHTML = adminPlanFormHtml({ is_active:true,is_public:true,trial_eligible:true,sort_order:100 }, 'new', true);
-  document.getElementById('adminRedemptionPlan').innerHTML = data.plans.filter(plan => plan.is_active && plan.is_public && !['free','owner'].includes(plan.plan_key)).map(plan => `<option value="${escapeHtml(plan.plan_key)}">${escapeHtml(adminPlanDisplayName(plan))}</option>`).join('');
-
-  editor.querySelectorAll('[data-save-plan]').forEach(button => button.addEventListener('click', () => saveAdminPlan(button.dataset.savePlan)));
-  editor.querySelectorAll('[data-delete-plan]').forEach(button => button.addEventListener('click', () => deleteAdminPlan(button.dataset.deletePlan)));
-
-  document.getElementById('adminRedemptionCodesBody').innerHTML = data.redemption_codes.length ? data.redemption_codes.map(row => {
-    const expired = new Date(row.expires_at) <= new Date();
-    const state = row.used_at ? 'مستخدم' : expired ? 'منتهي' : 'متاح';
-    const cls = row.used_at ? 'used' : expired ? 'expired' : 'available';
-    const plan = data.plans.find(item => item.plan_key === row.plan_key);
-    return `<tr><td><code>${escapeHtml(row.code)}</code></td><td>${escapeHtml(plan ? adminPlanDisplayName(plan) : row.plan_key)}</td><td>${adminPeriodName(row.period)}</td><td><span class="admin-code-state ${cls}">${state}</span></td><td>${adminCommerceDate(row.expires_at)}</td></tr>`;
-  }).join('') : '<tr><td colspan="5">لا توجد أكواد بعد</td></tr>';
-
-  document.getElementById('adminDiscountCodesBody').innerHTML = data.discount_codes.length ? data.discount_codes.map(row => `<tr><td><code>${escapeHtml(row.code)}</code></td><td>${row.discount_percent}%</td><td>${row.usage_count} / ${row.usage_limit}</td><td>${adminCommerceDate(row.expires_at)}</td><td><span class="admin-code-state ${row.is_active ? 'available' : 'expired'}">${row.is_active ? 'فعال' : 'موقوف'}</span></td><td>${row.is_active ? `<button class="ghost" data-disable-discount="${escapeHtml(row.code)}">إيقاف</button>` : '—'}</td></tr>`).join('') : '<tr><td colspan="6">لا توجد أكواد خصم بعد</td></tr>';
-  const usages = data.code_usages || [];
-  document.getElementById('adminCodeUsagesBody').innerHTML = usages.length ? usages.map(row => {
-    const type = row.type === 'redemption'
-      ? t('code_usage_redemption')
-      : t('code_usage_discount', { percent: Number(row.discount_percent || 0) });
-    const plan = data.plans.find(item => item.plan_key === row.plan);
-    return `<tr><td><strong>${escapeHtml(row.user || '—')}</strong></td><td>${escapeHtml(type)}</td><td><code>${escapeHtml(row.code || '—')}</code></td><td>${escapeHtml(plan ? adminPlanDisplayName(plan) : row.plan || '—')}</td><td>${adminPeriodName(row.period)}</td><td>${adminCodeUsageAmount(row)}</td><td>${adminCommerceDate(row.date)}</td></tr>`;
-  }).join('') : `<tr><td colspan="7">${escapeHtml(t('admin_no_code_usages'))}</td></tr>`;
-  document.querySelectorAll('[data-disable-discount]').forEach(button => button.addEventListener('click', () => disableAdminDiscount(button.dataset.disableDiscount)));
-}
-
-async function loadAdminCommerceManagement() {
-  if (!document.getElementById('adminPlansEditor') || currentUserRole !== 'admin') return;
-  try { renderAdminCommerce(await apiCall('GET', '/api/admin/subscription-management')); }
-  catch (error) { showError('adminPlansMsg', error.message); }
-}
-
-async function saveAdminPlan(key) {
-  const article = document.querySelector(`[data-admin-plan="${CSS.escape(key)}"]`);
-  try {
-    await apiCall('PUT', `/api/admin/subscription-plans/${encodeURIComponent(key)}`, collectAdminPlanForm(article));
-    document.getElementById('adminPlansMsg').innerHTML = '<div class="desc">✅ تم حفظ الباقة.</div>';
-    await loadAdminCommerceManagement();
-  } catch (error) { showError('adminPlansMsg', error.message); }
-}
-
-async function deleteAdminPlan(key) {
-  if (!confirm('سيتم إخفاء الباقة ومنع الاشتراكات الجديدة بها. هل تريد المتابعة؟')) return;
-  try { await apiCall('DELETE', `/api/admin/subscription-plans/${encodeURIComponent(key)}`); await loadAdminCommerceManagement(); }
-  catch (error) { showError('adminPlansMsg', error.message); }
-}
-
-async function createAdminPlan() {
-  try {
-    await apiCall('POST', '/api/admin/subscription-plans', collectAdminPlanForm(document.getElementById('adminNewPlanForm').parentElement));
-    document.getElementById('adminPlansMsg').innerHTML = '<div class="desc">✅ تم نشر الباقة الجديدة.</div>';
-    await loadAdminCommerceManagement();
-  } catch (error) { showError('adminPlansMsg', error.message); }
-}
-
-async function generateAdminRedemptionCode() {
-  const result = document.getElementById('adminRedemptionResult');
-  try {
-    const data = await apiCall('POST', '/api/admin/redemption-codes', { plan:document.getElementById('adminRedemptionPlan').value, period:document.getElementById('adminRedemptionPeriod').value });
-    result.innerHTML = `<div class="admin-code-value"><div><small>الكود الجديد — صالح سنة ولمرة واحدة</small><br><code>${escapeHtml(data.code.code)}</code></div><button class="ghost" id="copyNewRedemptionCode">نسخ</button></div>`;
-    result.classList.remove('hidden');
-    document.getElementById('copyNewRedemptionCode').onclick = async () => { await navigator.clipboard.writeText(data.code.code); document.getElementById('copyNewRedemptionCode').textContent='تم النسخ ✓'; };
-    await loadAdminCommerceManagement();
-  } catch (error) { result.classList.remove('hidden'); result.textContent = error.message; }
-}
-
-async function createAdminDiscount() {
-  const payload = {
-    code: document.getElementById('adminDiscountCode').value,
-    discount_percent: document.getElementById('adminDiscountPercent').value,
-    expires_at: localDatetimeToIso(document.getElementById('adminDiscountExpiry').value),
-    usage_limit: document.getElementById('adminDiscountLimit').value,
-  };
-  try {
-    const data = await apiCall('POST', '/api/admin/discount-codes', payload);
-    document.getElementById('adminDiscountMsg').innerHTML = `<div class="desc">✅ تم نشر الكود <code>${escapeHtml(data.code.code)}</code></div>`;
-    ['adminDiscountCode','adminDiscountPercent','adminDiscountExpiry','adminDiscountLimit'].forEach(id => { document.getElementById(id).value=''; });
-    await loadAdminCommerceManagement();
-  } catch (error) { showError('adminDiscountMsg', error.message); }
-}
-
-async function disableAdminDiscount(code) {
-  if (!confirm('إيقاف كود الخصم؟')) return;
-  try { await apiCall('DELETE', `/api/admin/discount-codes/${encodeURIComponent(code)}`); await loadAdminCommerceManagement(); }
-  catch (error) { showError('adminDiscountMsg', error.message); }
-}
-
-document.querySelectorAll('.offer-code-input').forEach(input => input.addEventListener('input', () => normalizeOfferCodeInput(input)));
-document.getElementById('subscriptionRedeemBtn')?.addEventListener('click', redeemSubscriptionCode);
-document.getElementById('subscriptionDiscountApplyBtn')?.addEventListener('click', applySubscriptionDiscount);
-document.getElementById('subscriptionDiscountClearBtn')?.addEventListener('click', clearSubscriptionDiscount);
-document.getElementById('adminCreatePlanBtn')?.addEventListener('click', createAdminPlan);
-document.getElementById('adminGenerateRedemptionBtn')?.addEventListener('click', generateAdminRedemptionCode);
-document.getElementById('adminCreateDiscountBtn')?.addEventListener('click', createAdminDiscount);
 // ============================================================================
 // ---------- صفحات المنصة المستقلة ----------
 // كل ملف HTML للمسارات يحمل نفس تطبيق ذكيّ ثم يفتح القسم المطلوب بعد استعادة

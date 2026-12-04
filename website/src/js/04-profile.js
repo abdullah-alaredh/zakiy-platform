@@ -17,7 +17,7 @@ function showPerformanceDashboard() { showAccountScreen('step-performance'); }
 function showLibraryScreen() { showAccountScreen('step-library'); }
 function showArchiveScreen() { showAccountScreen('step-archive'); }
 function showFriendsScreen() { showAccountScreen('step-friends'); }
-function showSettingsScreen() { hide('trialNudge'); showAccountScreen('step-settings'); loadSubscriptionSection(); }
+function showSettingsScreen() { showAccountScreen('step-settings'); }
 function showProfileScreen() { showAccountScreen('step-profile'); }
 function showNotesScreen() { showAccountScreen('step-notes'); loadNotesScreen(); }
 function showAssignmentsScreen() { showAccountScreen('step-assignments'); loadAssignmentsScreen(); }
@@ -161,7 +161,6 @@ function goToHomeScreen() {
   } else {
     TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
     hide('login-form'); hide('signup-form');
     show('mode-select');
   }

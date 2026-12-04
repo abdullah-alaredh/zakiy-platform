@@ -184,7 +184,6 @@ function onAuthSuccess(session) {
       if (me.must_change_password) {
         TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
         hide('login-form'); hide('signup-form');
         hide('sidebar'); // بوابة صلبة فعليًا - ما نخلي السايد بار يفتح مسارات ثانية يتفادى بيها المستخدم البوابة
         navHistory = [];
@@ -246,13 +245,6 @@ function onAuthSuccess(session) {
       .catch(() => {});
   });
   startActiveHeartbeat();
-
-  // نموذج ميسر المدمج يتطلب callback_url صالح (حتى بدون إعادة توجيه فعلية
-  // ملموسة بأغلب الحالات) - فلو المستخدم رجع فعليًا لصفحتنا بعد تدفّق دفع
-  // (مثلاً Apple Pay أو 3D Secure يحتاجون تحويل كامل)، نكمل متابعة تفعيل
-  // الاشتراك المعلّق من جديد بعد إعادة تحميل الصفحة
-  resumePendingSubscriptionCheck();
-  if (!currentUserRole && typeof maybeOfferTrialPassively === 'function') maybeOfferTrialPassively();
 }
 
 // Supabase يجدد access_token تلقائيًا بالخلفية - نتابع آخر نسخة عشان الطلبات
@@ -446,7 +438,6 @@ document.getElementById('loginRequiredLoginBtn').addEventListener('click', () =>
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('signup-form');
   show('login-form');
   updateGlobalBackButton();
@@ -456,7 +447,6 @@ document.getElementById('loginRequiredSignupBtn').addEventListener('click', () =
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('login-form');
   show('signup-form');
   updateGlobalBackButton();
@@ -465,7 +455,6 @@ document.getElementById('guestLoginPromptBtn').addEventListener('click', () => {
   pushNavSnapshot();
   TOP_LEVEL_SCREENS.forEach(hide);
   hide('pomodoroWidget'); // خلّه يختفي كل ما غادرنا الشاشة الحالية بالكامل - يظهر بس أثناء جلسة المذاكرة الفردية نفسها
-  hide('paymentModalOverlay'); // نفس المبدأ - نافذة الدفع ما تضل عالقة لو المستخدم غادر الإعدادات بدون ما يسكّرها صراحة
   hide('signup-form');
   show('login-form');
   updateGlobalBackButton();

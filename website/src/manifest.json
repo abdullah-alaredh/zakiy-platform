@@ -173,10 +173,6 @@
   },
   {
     "type": "file",
-    "path": "pages/settings/payment-modal.html"
-  },
-  {
-    "type": "file",
     "path": "pages/social/profile.html"
   },
   {

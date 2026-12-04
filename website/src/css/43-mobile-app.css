@@ -328,14 +328,6 @@
     bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px) !important;
     width: min(220px, calc(100vw - 24px)) !important;
   }
-  .trial-nudge,
-  .with-sidebar .trial-nudge {
-    right: 12px !important;
-    left: 12px !important;
-    bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px) !important;
-    width: auto !important;
-    max-width: none !important;
-  }
   .platform-footer { gap: 10px; padding-bottom: 4px; }
   .platform-social-links { gap: 7px; }
   .platform-social-links a { padding: 7px 10px; font-size: 12px; }
@@ -358,14 +350,12 @@
   }
 
   /* المودالات تظهر كورقة سفلية مريحة على الجوال */
-  .payment-modal-overlay,
   .login-required-modal,
   .handwriting-overlay,
   .qr-modal {
     align-items: flex-end !important;
     padding: 0 !important;
   }
-  .payment-modal-box,
   .login-required-box,
   .handwriting-modal,
   .qr-modal-box {
@@ -377,10 +367,8 @@
     border-radius: 24px 24px 0 0 !important;
     overflow-y: auto;
   }
-  .trial-card-row { grid-template-columns: 1fr !important; }
 
   /* تخطيطات المحتوى الثقيلة */
-  .subscription-grid,
   .plans-grid,
   .stats-grid,
   .profile-stats,
