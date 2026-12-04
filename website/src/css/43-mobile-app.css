@@ -329,25 +329,6 @@
     width: min(220px, calc(100vw - 24px)) !important;
   }
   .platform-footer { gap: 10px; padding-bottom: 4px; }
-  .platform-social-links { gap: 7px; }
-  .platform-social-links a { padding: 7px 10px; font-size: 12px; }
-  .platform-cr-link {
-    position: static !important;
-    width: fit-content;
-    max-width: 100%;
-    min-height: 42px;
-    margin: 0 auto;
-    padding: 8px 12px;
-    box-shadow: none;
-  }
-  /* سكربت التوثيق يضيف iframe عائمًا؛ ندمجه في نهاية الصفحة حتى لا يغطي التنقل. */
-  .sbc-seal-frame {
-    position: static !important;
-    display: block !important;
-    width: 121px !important;
-    height: 44px !important;
-    margin: 10px auto calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px) !important;
-  }
 
   /* المودالات تظهر كورقة سفلية مريحة على الجوال */
   .login-required-modal,
